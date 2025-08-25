@@ -2,7 +2,8 @@
 ***
 
  > * Diagrama [[Caso de Uso]]
- > * Diagrama de [[Classe]]
+ > * Diagrama de [[Classe]] e Dicionário de Dados
+ > * Diagrama [[Relacional]] e Dicionário de Dados
  > * Requisitos [[Não Funcionais]]
  > * Requisitos [[Funcionais]]
 > * Diagrama [[Sequencia]]
