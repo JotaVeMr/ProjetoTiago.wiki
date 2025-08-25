@@ -1,1 +1,0 @@
-Pagina Inicial sobre a documentação do aplicativo Mobile PharmSync, Seja Bem-vindos
