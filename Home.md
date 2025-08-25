@@ -1,1 +1,1 @@
-Welcome to the ProjetoTiago wiki!
+Pagina Inicial sobre a documentação do aplicativo Mobile PharmSync, Seja Bem-vindos
