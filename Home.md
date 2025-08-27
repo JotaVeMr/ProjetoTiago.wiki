@@ -1,1 +1,1 @@
-**Pagina Inicial sobre a documentação do aplicativo Mobile PharmSync, Seja Bem-vindos**
+**Pagina Inicial sobre a documentação do aplicativo Mobile PharmSync**
