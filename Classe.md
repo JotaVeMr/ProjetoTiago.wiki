@@ -30,7 +30,7 @@ classDiagram
     }
 
     Usuario "1" -- "1" AgendaDiaria: 
-    Usuario "1" -- "1" Historico: t
+    Usuario "1" -- "1" Historico: 
     Usuario "1" -- "0..*" Medicamento: 
     Medicamento "1" -- "1..*" AgendaDiaria: 
     AgendaDiaria "1" -- "1..*" Medicamento: 
