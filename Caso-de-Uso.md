@@ -1,6 +1,6 @@
-**Este diagrama de caso de uso** representa as principais interações do Usuário com o sistema de gerenciamento de medicamentos. Ele ilustra as funcionalidades essenciais do aplicativo.
+### **Este diagrama de caso de uso** representa as principais interações do Usuário com o sistema de gerenciamento de medicamentos. Ele ilustra as funcionalidades essenciais do aplicativo.
 
-
+***
 
 
 ```mermaid
