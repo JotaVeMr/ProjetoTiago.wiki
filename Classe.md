@@ -9,7 +9,9 @@
 classDiagram
     class Usuario {
         +id_usuario: int
-        }
+        --
+        +gerenciarMedicamentos()
+    }
 
     class Medicamento {
         +id: int
@@ -18,18 +20,31 @@ classDiagram
         +dataInicio: date
         +horario: time
         +dias: array
+        --
+        +editar()
+        +excluir()
     }
+
     class AgendaDiaria {
         +id: int
         +data: date
+        --
+        +obterMedicamentosPorData()
     }
+
     class Historico {
         +id: int
+        --
+        +registrarDose()
+        +obterHistorico()
     }
+
     class DoseConfirmada {
         +id: int
         +idMedicamento: int
         +horarioConfirmacao: datetime
+        --
+        +confirmarDose()
     }
 
     Usuario "1" -- "1" AgendaDiaria: 
@@ -38,10 +53,9 @@ classDiagram
     Medicamento "1" -- "1..*" AgendaDiaria: 
     AgendaDiaria "1" -- "1..*" Medicamento: 
     Historico "1" -- "1..*" DoseConfirmada: 
-
 ````
 ***
 
 ### Dicionário de Dados
 
-<img width="1015" height="558" alt="image" src="https://github.com/user-attachments/assets/23f95b7e-307c-4632-b598-b421d418c761" />
+<img width="675" height="491" alt="image" src="https://github.com/user-attachments/assets/a6d7b154-705d-4b5b-9d40-b18eb743b355" />
