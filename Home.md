@@ -9,7 +9,7 @@ O objetivo desta etapa é estabelecer as bases sólidas do sistema, abrangendo s
 
 Neste documento, você encontrará uma visão dos seguintes tópicos:
 
-* Requisitos do Projeto: Uma análise detalhada dos Requisitos [[Funcionais]] (RFs), que definem as ações do usuário, e dos Requisitos [[Não Funcionais]] (RNFs) com seus respectivos **diagrama de sequencia**, que especificam a qualidade do sistema, incluindo aspectos essenciais como desempenho e segurança de dados.
+* Requisitos do Projeto: Uma análise detalhada dos Requisitos [[Funcionais]] (RFs) com seu respectivo **diagrama de sequencia**, que definem as ações do usuário, e dos Requisitos [[Não Funcionais]] (RNFs), que especificam a qualidade do sistema, incluindo aspectos essenciais como desempenho e segurança de dados.
 
 * Modelagem e Arquitetura: A arquitetura do sistema é visualizada através de diagramas que mostram a estrutura interna e o fluxo de dados. Isso inclui o Diagrama de [[Classe]] e o Diagrama [[Relacional]] (DER), que mapeiam as entidades do sistema, e o _Dicionário de Dados, respectivos dos diagramas_ que detalha cada atributo.
 
