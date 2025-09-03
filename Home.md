@@ -14,7 +14,7 @@ Uma análise detalhada dos Requisitos [[Funcionais]] (RFs) com seu respectivo **
 
 *  **Modelagem e Arquitetura:** A arquitetura do sistema é visualizada através de diagramas que mostram a estrutura interna e o fluxo de dados. Isso inclui o Diagrama de [[Classe]] e o Diagrama [[Relacional]] (DER), que mapeiam as entidades do sistema, e o Dicionário de Dados, respectivos dos diagramas que detalha cada atributo.
 
-* Especificamos também nossa [[Tecnologias]], como versões da linguagem, compatibilidade armazenamento etc.
+* Especificamos também nossa [[Tecnologias]], como versões da linguagem, compatibilidade armazenamento e a [[Declaração]] da comunidade sobre o projeto.
 
 
 
