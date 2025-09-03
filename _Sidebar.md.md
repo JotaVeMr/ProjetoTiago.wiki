@@ -7,4 +7,5 @@
  > * Requisitos [[Não Funcionais]]
  > * Requisitos [[Funcionais]]
 > *  [[Tecnologias]]
+> *  [[Declaração]] Projeto
 
