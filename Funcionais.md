@@ -89,7 +89,7 @@ sequenceDiagram
 
 > ## RF04
 
-<img width="582" height="489" alt="image" src="https://github.com/user-attachments/assets/1830f663-b140-467d-8fbb-2a451cac5f2e" />
+<img width="586" height="507" alt="image" src="https://github.com/user-attachments/assets/47d876f1-6e4c-4ea0-8699-a8b7ea4aa7e2" />
 
 ##  Diagrama de Sequencia
 
@@ -133,7 +133,7 @@ sequenceDiagram
 
 > ## RF05 
 
-<img width="605" height="405" alt="image" src="https://github.com/user-attachments/assets/52ad02be-dded-4342-804a-58f19e3f9a95" />
+<img width="680" height="474" alt="image" src="https://github.com/user-attachments/assets/5517f6db-1369-40db-b666-39060a1e2904" />
 
 ##  Diagrama de Sequencia
 
@@ -165,7 +165,7 @@ sequenceDiagram
 
 >  ## RF06
 
-<img width="642" height="428" alt="image" src="https://github.com/user-attachments/assets/3ed68aa0-6e57-41cc-ab8f-221d513e7c31" />
+<img width="719" height="487" alt="image" src="https://github.com/user-attachments/assets/d3617d24-48e0-425f-92fd-bd8fad3a3a40" />
 
 ##  Diagrama de Sequencia
 
