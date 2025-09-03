@@ -51,4 +51,4 @@ classDiagram
 
 ### Dicionário de Dados
 
-<img width="684" height="481" alt="image" src="https://github.com/user-attachments/assets/7cf57c99-fc1f-459c-bc95-91d3fae76100" />
+<img width="760" height="545" alt="image" src="https://github.com/user-attachments/assets/542ab1a1-596a-424c-b25e-5b86cc578f09" />
