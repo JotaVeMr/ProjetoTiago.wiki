@@ -8,36 +8,51 @@
 ```mermaid
 
 erDiagram
-    Usuario {
+    USUARIO {
         int id_usuario PK
     }
-    Medicamento {
+
+    MEDICAMENTO {
         int id PK
         string nome
         string dosagem
         date dataInicio
         time horario
-        array dias
     }
-    AgendaDiaria {
+
+    DIA_MEDICAMENTO {
+        int id PK
+        int idMedicamento FK
+        string diaSemana
+    }
+
+    AGENDA_DIARIA {
         int id PK
         date data
+        int idUsuario FK
     }
-    Historico {
+
+    HISTORICO {
         int id PK
+        int idUsuario FK
     }
-    DoseConfirmada {
+
+    DOSE_CONFIRMADA {
         int id PK
         int idMedicamento FK
         datetime horarioConfirmacao
+        int idHistorico FK
     }
 
-    Usuario ||--|{ Medicamento : gerencia
-    Usuario ||--|| AgendaDiaria : tem
-    Usuario ||--|| Historico : tem
-    Medicamento ||--|{ AgendaDiaria : agendado_em
-    AgendaDiaria ||--|{ Medicamento : contem
-    Historico ||--|{ DoseConfirmada : registra
+    %% RELACIONAMENTOS
+    USUARIO ||--o{ MEDICAMENTO : "tem"
+    MEDICAMENTO ||--o{ DIA_MEDICAMENTO : "ocorre_em"
+    USUARIO ||--o{ AGENDA_DIARIA : "possui"
+    AGENDA_DIARIA ||--o{ MEDICAMENTO : "agenda"
+    USUARIO ||--o{ HISTORICO : "possui"
+    HISTORICO ||--o{ DOSE_CONFIRMADA : "registra"
+    MEDICAMENTO ||--o{ DOSE_CONFIRMADA : "confirmado"
+
 
 ````
 ***
