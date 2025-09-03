@@ -26,15 +26,11 @@ erDiagram
         string diaSemana
     }
 
-    AGENDA_DIARIA {
-        int id PK
-        date data
-        int idUsuario FK
-    }
+    
 
     HISTORICO {
         int id PK
-        int idUsuario FK
+        
     }
 
     DOSE_CONFIRMADA {
@@ -47,8 +43,6 @@ erDiagram
     %% RELACIONAMENTOS
     USUARIO ||--o{ MEDICAMENTO : "tem"
     MEDICAMENTO ||--o{ DIA_MEDICAMENTO : "ocorre_em"
-    USUARIO ||--o{ AGENDA_DIARIA : "possui"
-    AGENDA_DIARIA ||--o{ MEDICAMENTO : "agenda"
     USUARIO ||--o{ HISTORICO : "possui"
     HISTORICO ||--o{ DOSE_CONFIRMADA : "registra"
     MEDICAMENTO ||--o{ DOSE_CONFIRMADA : "confirmado"
@@ -58,4 +52,4 @@ erDiagram
 ***
 > ## Dicionário de Dados
 
-<img width="1179" height="514" alt="image" src="https://github.com/user-attachments/assets/6376fd6a-1fe9-4bd4-8fe5-f794b5dc1750" />
+<img width="980" height="425" alt="image" src="https://github.com/user-attachments/assets/7edce5bc-c67e-4c40-89fd-7757225e56b3" />
