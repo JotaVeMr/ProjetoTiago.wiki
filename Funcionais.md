@@ -55,39 +55,10 @@ sequenceDiagram
     E-->>U: exibe os medicamentos da data selecionada
 ```
 
+
 ***
 
 > ## RF03
-
-<img width="630" height="415" alt="image" src="https://github.com/user-attachments/assets/edc40fa8-db51-459f-841c-31eaaa4c7745" />
-
-## Diagrama de Sequencia
-
-```mermaid
-
-sequenceDiagram
-    participant U as Usuário
-    participant P as PaginaInicial (UI)
-    participant E as EstadoPaginaInicial
-
-    Note over U, P: Após a seleção de uma data (RF02) ou carregamento inicial (RF01).
-    P->>E: O widget `ListView.builder` é construído.
-    E->>E: _obterMedicamentosParaDiaSelecionado()
-    Note over E: Filtra 'medicamentos' usando 'isSameDay'.
-    E->>E: medicamentosParaDiaSelecionado.sort()
-    Note over E: Ordena por data e hora.
-    E->>P: constrói a lista de lembretes
-    alt lista está vazia
-        P-->>U: exibe "Nenhum medicamento agendado..."
-    else lista não está vazia
-        P-->>U: exibe a lista de `Card`s
-    end
-
-````
-
-***
-
-> ## RF04
 
 <img width="586" height="507" alt="image" src="https://github.com/user-attachments/assets/47d876f1-6e4c-4ea0-8699-a8b7ea4aa7e2" />
 
@@ -131,7 +102,7 @@ sequenceDiagram
 
 ***
 
-> ## RF05 
+> ## RF04 
 
 <img width="680" height="474" alt="image" src="https://github.com/user-attachments/assets/5517f6db-1369-40db-b666-39060a1e2904" />
 
@@ -163,7 +134,7 @@ sequenceDiagram
 
 ***
 
->  ## RF06
+>  ## RF05
 
 <img width="719" height="487" alt="image" src="https://github.com/user-attachments/assets/d3617d24-48e0-425f-92fd-bd8fad3a3a40" />
 
