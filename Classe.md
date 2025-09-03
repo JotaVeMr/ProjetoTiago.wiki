@@ -25,12 +25,7 @@ classDiagram
         +excluir()
     }
 
-    class AgendaDiaria {
-        +id: int
-        +data: date
-        --
-        +obterMedicamentosPorData()
-    }
+   
 
     class Historico {
         +id: int
@@ -47,15 +42,13 @@ classDiagram
         +confirmarDose()
     }
 
-    Usuario "1" -- "1" AgendaDiaria: 
+     
     Usuario "1" -- "1" Historico: 
     Usuario "1" -- "0..*" Medicamento: 
-    Medicamento "1" -- "1..*" AgendaDiaria: 
-    AgendaDiaria "1" -- "1..*" Medicamento: 
     Historico "1" -- "1..*" DoseConfirmada: 
 ````
 ***
 
 ### Dicionário de Dados
 
-<img width="675" height="491" alt="image" src="https://github.com/user-attachments/assets/a6d7b154-705d-4b5b-9d40-b18eb743b355" />
+<img width="684" height="481" alt="image" src="https://github.com/user-attachments/assets/7cf57c99-fc1f-459c-bc95-91d3fae76100" />
