@@ -22,13 +22,9 @@
 
 ***
 
+
+
 > ## RNF05
-
-<img width="593" height="353" alt="image" src="https://github.com/user-attachments/assets/39007857-ac1b-4782-92b8-ecff86ca42ab" />
-
-***
-
-> ## RNF06
 
 <img width="589" height="317" alt="image" src="https://github.com/user-attachments/assets/f7a3fe54-ab39-4d28-bd5c-448f3f2a8126" />
 
