@@ -3,15 +3,4 @@
 ***
 
 
-```mermaid
----
-config:
-  layout: fixed
----
-flowchart TD
-    U["👤 Usuário"] -- "Visualizar" --> UC1["Exibir agenda de Medicamentos"]
-    U -- "Selecionar" --> UC2["Calendário de datas"]
-    U -- "Cadastrar" --> UC4["Cadastro de Medicamentos"]
-    U -- "Confirmar" --> UC5["Confirmar dose tomada"]
-    UC5 -- "Inclui" --> UC8[" histórico de medicamento" ]
-```
+<img width="864" height="619" alt="image" src="https://github.com/user-attachments/assets/13e8b877-473d-4255-b323-d2a186a3cb28" />
