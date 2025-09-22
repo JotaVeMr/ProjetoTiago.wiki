@@ -7,45 +7,81 @@
 ```mermaid
 
 classDiagram
-    class Usuario {
-        +id_usuario: int
-        --
-        +gerenciarMedicamentos()
-    }
 
-    class Medicamento {
-        +id: int
-        +nome: string
-        +dosagem: string
-        +dataInicio: date
-        +horario: time
-        +dias: array
-        --
-        +editar()
-        +excluir()
-    }
+class Usuario {
+  +int? id
+  +String nome
+  +String sobrenome
+  +Sexo sexo
+  +String pin  
+  +String get nomeCompleto()
+  +autenticarParaExclusao(pin: String) bool
+}
 
-   
+class Medicamento {
+  +int? id
+  +int? usuarioId
+  +String nome
+  +String tipo
+  +String dose
+  +String dataHoraAgendamento 
+  +String dataInicio          
+  +String dataFim             
+  +bool isTaken               
+  +bool isIgnored             
+  +bool isPendente            
+  +DateTime get scheduledDateTime()
+  +TimeOfDay get scheduledTimeOfDay()
+  +marcarTomado()
+  +marcarEsquecido()
+  +marcarPendenteAutomatico(agora: DateTime)
+  +pertenceAoDia(dia: DateTime) bool  
+}
 
-    class Historico {
-        +id: int
-        --
-        +registrarDose()
-        +obterHistorico()
-    }
+class Historico {
+  +int? id
+  +DateTime criadoEm
+  +adicionarEventoDose(ev: DoseConfirmada)
+  +List~DoseConfirmada~ obterEventos()
+}
 
-    class DoseConfirmada {
-        +id: int
-        +idMedicamento: int
-        +horarioConfirmacao: datetime
-        --
-        +confirmarDose()
-    }
+class DoseConfirmada {
+  +int? id
+  +int medicamentoId
+  +DateTime horarioConfirmacao
+  +StatusDose status  // TOMADO | ESQUECIDO
+}
 
-     
-    Usuario "1" -- "1" Historico: 
-    Usuario "1" -- "0..*" Medicamento: 
-    Historico "1" -- "1..*" DoseConfirmada: 
+%% ========= Serviços / Orquestração de caso de uso =========
+class PerfilService {
+  +Usuario? perfilAtivo
+  +selecionarPerfil(u: Usuario)
+  +trocarPerfil(u: Usuario)
+  +removerPerfilComPin(u: Usuario, pin: String) bool
+}
+
+
+
+%% ========= Relacionamentos =========
+Usuario "1" o-- "0..*" Medicamento : possui
+Medicamento "1" --> "0..*" DoseConfirmada : gera
+Usuario "1" ..> PerfilService : utiliza
+Historico "1" --> "0..*" DoseConfirmada : agrega
+
+%% ========= Enumerações (conceituais) =========
+class Sexo {
+  
+  masculino
+  feminino
+  outro
+}
+
+class StatusDose {
+  TOMADO
+  ESQUECIDO
+  PENDENTE
+
+}
 
 
 
