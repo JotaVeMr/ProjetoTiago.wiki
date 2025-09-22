@@ -46,6 +46,9 @@ classDiagram
     Usuario "1" -- "1" Historico: 
     Usuario "1" -- "0..*" Medicamento: 
     Historico "1" -- "1..*" DoseConfirmada: 
+
+
+
 ````
 ***
 
