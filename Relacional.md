@@ -9,43 +9,46 @@
 
 erDiagram
     USUARIO {
-        int id_usuario PK
+        int     id            PK
+        string  nome
+        string  sobrenome
+        string  sexo
+        string  pin
     }
 
     MEDICAMENTO {
-        int id PK
-        string nome
-        string dosagem
-        date dataInicio
-        time horario
+        int     id            PK
+        int     usuarioId     FK
+        string  nome
+        string  tipo
+        string  dose
+        datetime dataHoraAgendamento
+        date    dataInicio
+        date    dataFim
+        bool    isTaken
+        bool    isIgnored
+        bool    isPendente
     }
-
-    DIA_MEDICAMENTO {
-        int id PK
-        int idMedicamento FK
-        string diaSemana
-    }
-
-    
 
     HISTORICO {
-        int id PK
-        
+        int     id            PK
+        int     usuarioId     FK
+        datetime criadoEm
+        string  observacao
     }
 
     DOSE_CONFIRMADA {
-        int id PK
-        int idMedicamento FK
+        int     id            PK
+        int     medicamentoId FK
+        int     historicoId   FK
         datetime horarioConfirmacao
-        int idHistorico FK
+        string  status
     }
 
-    %% RELACIONAMENTOS
-    USUARIO ||--o{ MEDICAMENTO : "tem"
-    MEDICAMENTO ||--o{ DIA_MEDICAMENTO : "ocorre_em"
-    USUARIO ||--o{ HISTORICO : "possui"
-    HISTORICO ||--o{ DOSE_CONFIRMADA : "registra"
-    MEDICAMENTO ||--o{ DOSE_CONFIRMADA : "confirmado"
+    USUARIO       ||--o{ MEDICAMENTO     : possui
+    USUARIO       ||--o{ HISTORICO       : possui
+    HISTORICO     ||--o{ DOSE_CONFIRMADA : registra
+    MEDICAMENTO   ||--o{ DOSE_CONFIRMADA : confirma
 
 
 ````
