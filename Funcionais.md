@@ -164,7 +164,26 @@ sequenceDiagram
 
 ##  Diagrama de Sequencia
 
+````mermaid
 
+sequenceDiagram
+    actor Usuario
+    participant ConfigurarPerfilPage (UI)
+    participant EstadoConfigurarPerfil
+    participant DatabaseHelper
+    participant BancoDeDados
+
+    Usuario ->> ConfigurarPerfilPage (UI): Preenche dados do perfil<br/>(nome, sobrenome, sexo, PIN)
+    ConfigurarPerfilPage (UI) ->> EstadoConfigurarPerfil: onSalvarPerfil()
+    EstadoConfigurarPerfil ->> DatabaseHelper: insertUsuario(Usuario)
+    DatabaseHelper ->> BancoDeDados: INSERT INTO Usuario
+    BancoDeDados -->> DatabaseHelper: retorna id
+    DatabaseHelper -->> EstadoConfigurarPerfil: id gerado
+    EstadoConfigurarPerfil ->> EstadoConfigurarPerfil: adiciona perfil na lista local
+    EstadoConfigurarPerfil ->> ConfigurarPerfilPage (UI): setState() atualiza interface
+    ConfigurarPerfilPage (UI) -->> Usuario: Exibe mensagem de sucesso "Perfil criado"
+
+````
 
 
 >  ## RF07
@@ -173,9 +192,23 @@ sequenceDiagram
 
 ##  Diagrama de Sequencia
 
+````mermaid
 
+sequenceDiagram
+    actor Usuario
+    participant HomePage (UI)
+    participant EstadoHomePage
+    participant SharedPreferences
 
+    Usuario ->> HomePage (UI): Seleciona perfil ativo
+    HomePage (UI) ->> EstadoHomePage: onTrocarPerfil(usuarioId)
+    EstadoHomePage ->> SharedPreferences: setString("perfilAtivo", usuarioId)
+    SharedPreferences -->> EstadoHomePage: Confirmação
+    EstadoHomePage ->> EstadoHomePage: atualiza perfil ativo local
+    EstadoHomePage ->> HomePage (UI): setState() renderiza com novo perfil
+    HomePage (UI) -->> Usuario: Exibe perfil ativo atualizado
 
+````
 
 >  ## RF08
 
@@ -183,7 +216,26 @@ sequenceDiagram
 
 ##  Diagrama de Sequencia
 
+````mermaid
 
+sequenceDiagram
+    actor Usuario
+    participant ConfigurarPerfilPage (UI)
+    participant EstadoConfigurarPerfil
+    participant DatabaseHelper
+    participant BancoDeDados
+
+    Usuario ->> ConfigurarPerfilPage (UI): Acessa tela de gerenciamento
+    ConfigurarPerfilPage (UI) ->> EstadoConfigurarPerfil: initState()
+    EstadoConfigurarPerfil ->> DatabaseHelper: getUsuarios()
+    DatabaseHelper ->> BancoDeDados: SELECT * FROM Usuario
+    BancoDeDados -->> DatabaseHelper: retorna lista de perfis
+    DatabaseHelper -->> EstadoConfigurarPerfil: lista de usuarios
+    EstadoConfigurarPerfil ->> ConfigurarPerfilPage (UI): setState() atualiza lista exibida
+    ConfigurarPerfilPage (UI) -->> Usuario: Exibe lista de perfis cadastrados
+
+
+````
 
 >  ## RF09
 
@@ -191,12 +243,57 @@ sequenceDiagram
 
 ##  Diagrama de Sequencia
 
+````mermaid
 
+sequenceDiagram
+    actor Usuario
+    participant ConfigurarPerfilPage (UI)
+    participant EstadoConfigurarPerfil
+    participant DatabaseHelper
+    participant BancoDeDados
+    participant SharedPreferences
+
+    Usuario ->> ConfigurarPerfilPage (UI): Solicita exclusão de perfil<br/>(informa PIN)
+    ConfigurarPerfilPage (UI) ->> EstadoConfigurarPerfil: onExcluirPerfil(usuario, pin)
+    EstadoConfigurarPerfil ->> EstadoConfigurarPerfil: autentica PIN
+    alt PIN válido
+        EstadoConfigurarPerfil ->> DatabaseHelper: deleteUsuario(usuario.id)
+        DatabaseHelper ->> BancoDeDados: DELETE FROM Usuario WHERE id=usuario.id
+        BancoDeDados -->> DatabaseHelper: sucesso
+        EstadoConfigurarPerfil ->> SharedPreferences: remove perfil ativo (se necessário)
+        EstadoConfigurarPerfil ->> ConfigurarPerfilPage (UI): setState() atualiza lista
+        ConfigurarPerfilPage (UI) -->> Usuario: Exibe mensagem "Perfil removido"
+    else PIN inválido
+        EstadoConfigurarPerfil ->> ConfigurarPerfilPage (UI): Exibe mensagem "PIN incorreto"
+    end
+
+`````
 
 >  ## RF10
 
-<img width="517" height="500" alt="image" src="https://github.com/user-attachments/assets/677ad2c6-c25d-4c13-9fcb-d7c53aaca946" />
+<img width="516" height="498" alt="image" src="https://github.com/user-attachments/assets/f792beb9-dc90-4475-827e-2d5f6f73bf1b" />
 
 ##  Diagrama de Sequencia
+
+````mermaid
+
+sequenceDiagram
+    actor Usuario
+    participant ConfigurarPerfilPage (UI)
+    participant EstadoConfigurarPerfil
+    participant DatabaseHelper
+    participant BancoDeDados
+
+    Usuario ->> ConfigurarPerfilPage (UI): Informa dados do perfil (nome, sobrenome, sexo, PIN)
+    ConfigurarPerfilPage (UI) ->> EstadoConfigurarPerfil: onSalvarPerfil(dadosPerfil)
+    EstadoConfigurarPerfil ->> DatabaseHelper: insertUsuario(perfil+PIN)
+    DatabaseHelper ->> BancoDeDados: INSERT INTO Usuario(nome, sobrenome, sexo, pin)
+    BancoDeDados -->> DatabaseHelper: Retorna id do usuário criado
+    DatabaseHelper -->> EstadoConfigurarPerfil: Sucesso (id gerado)
+    EstadoConfigurarPerfil ->> ConfigurarPerfilPage (UI): setState() atualiza lista de perfis
+    ConfigurarPerfilPage (UI) -->> Usuario: Exibe mensagem "Perfil criado com sucesso"
+
+
+````
 
 
