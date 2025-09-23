@@ -158,4 +158,45 @@ sequenceDiagram
     note over A, E: O registro é salvo no JSON no SharedPreferences, dentro do próprio objeto do medicamento.
 
 `````
+>  ## RF06
+
+<img width="515" height="483" alt="image" src="https://github.com/user-attachments/assets/1b54543d-1ccd-4fec-81d2-4d511f1c1362" />
+
+##  Diagrama de Sequencia
+
+
+
+
+>  ## RF07
+
+<img width="516" height="491" alt="image" src="https://github.com/user-attachments/assets/51203c2d-3711-4e7e-9abc-d0614192916f" />
+
+##  Diagrama de Sequencia
+
+
+
+
+
+>  ## RF08
+
+<img width="519" height="440" alt="image" src="https://github.com/user-attachments/assets/1649a080-f1da-4e03-9af8-231e2584b51b" />
+
+##  Diagrama de Sequencia
+
+
+
+>  ## RF09
+
+<img width="517" height="507" alt="image" src="https://github.com/user-attachments/assets/8069b34e-06ee-4ba7-b29b-b7faa027ba42" />
+
+##  Diagrama de Sequencia
+
+
+
+>  ## RF10
+
+<img width="517" height="500" alt="image" src="https://github.com/user-attachments/assets/677ad2c6-c25d-4c13-9fcb-d7c53aaca946" />
+
+##  Diagrama de Sequencia
+
 
