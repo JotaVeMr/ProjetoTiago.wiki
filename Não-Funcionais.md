@@ -12,7 +12,7 @@
 
 > ## RNF03
 
-<img width="592" height="358" alt="image" src="https://github.com/user-attachments/assets/83c0db09-7180-41b4-8ef5-4514dd2db5f7" />
+<img width="592" height="334" alt="image" src="https://github.com/user-attachments/assets/7280c41f-2597-4de3-846d-24d1a6c1eec9" />
 
 ***
 
