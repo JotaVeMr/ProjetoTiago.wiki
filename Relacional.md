@@ -55,4 +55,49 @@ erDiagram
 ***
 > ## Dicionário de Dados
 
-<img width="980" height="425" alt="image" src="https://github.com/user-attachments/assets/7edce5bc-c67e-4c40-89fd-7757225e56b3" />
+## Tabela: USUARIO
+| Atributo   | Tipo   | Descrição |
+|------------|--------|-----------|
+| id         | int    | Identificador único do usuário (PK). |
+| nome       | string | Nome do usuário. |
+| sobrenome  | string | Sobrenome do usuário. |
+| sexo       | string | Sexo do usuário (`masculino`, `feminino`, `outro`). |
+| pin        | string | PIN usado apenas para autenticação ao excluir perfil. |
+
+---
+
+## Tabela: MEDICAMENTO
+| Atributo            | Tipo     | Descrição |
+|----------------------|----------|-----------|
+| id                   | int      | Identificador único do medicamento (PK). |
+| usuarioId            | int      | Identificador do usuário associado (FK). |
+| nome                 | string   | Nome do medicamento. |
+| tipo                 | string   | Tipo de medicamento (ex.: comprimido, xarope, etc.). |
+| dose                 | string   | Dosagem do medicamento (ex.: 10ml, 1cp, etc.). |
+| dataHoraAgendamento  | datetime | Data e hora agendada para o uso do medicamento. |
+| dataInicio           | date     | Data de início do tratamento. |
+| dataFim              | date     | Data de fim do tratamento. |
+| isTaken              | bool     | Indica se a dose foi tomada. |
+| isIgnored            | bool     | Indica se a dose foi marcada como esquecida. |
+| isPendente           | bool     | Indica se a dose está pendente. |
+
+---
+
+## Tabela: HISTORICO
+| Atributo   | Tipo     | Descrição |
+|------------|----------|-----------|
+| id         | int      | Identificador único do histórico (PK). |
+| usuarioId  | int      | Identificador do usuário relacionado (FK). |
+| criadoEm   | datetime | Data e hora em que o histórico foi criado. |
+| observacao | string   | Observações adicionais relacionadas ao histórico. |
+
+---
+
+## Tabela: DOSE_CONFIRMADA
+| Atributo          | Tipo     | Descrição |
+|-------------------|----------|-----------|
+| id                | int      | Identificador único da confirmação (PK). |
+| medicamentoId     | int      | Identificador do medicamento relacionado (FK). |
+| historicoId       | int      | Registro do histórico associado (FK). |
+| horarioConfirmacao| datetime | Data e hora em que a dose foi confirmada/reagendada. |
+| status            | string   | Status da dose (`Tomado`, `Esquecido`, `Pendente`). |
