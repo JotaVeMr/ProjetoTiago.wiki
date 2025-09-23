@@ -88,11 +88,7 @@ class StatusDose {
 ````
 ***
 
-### Dicionário de Dados
-
-<img width="760" height="545" alt="image" src="https://github.com/user-attachments/assets/542ab1a1-596a-424c-b25e-5b86cc578f09" />
-
-# 📖 Dicionário de Dados — pharmSync (Diagrama de Classes)
+>## Dicionário de Dados
 
 ---
 
