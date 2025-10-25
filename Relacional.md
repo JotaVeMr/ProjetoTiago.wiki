@@ -43,7 +43,6 @@ erDiagram
         int      id                   PK
         int      usuarioId            FK
         datetime criadoEm
-        string   observacao           "pode ser nulo"
     }
 
     DOSE_CONFIRMADA {
@@ -81,7 +80,7 @@ erDiagram
 > ## Dicionário de Dados
 
 ## Tabela: USUARIO
-Representa um perfil cadastrado no aplicativo (por exemplo, "João", "Minha mãe"). Cada perfil tem PIN próprio, preferência de tema própria e seus próprios medicamentos e histórico.
+
 
 | Atributo        | Tipo    | Descrição |
 |-----------------|---------|-----------|
@@ -95,7 +94,7 @@ Representa um perfil cadastrado no aplicativo (por exemplo, "João", "Minha mãe
 ---
 
 ## Tabela: MEDICAMENTO
-Representa um medicamento agendado para um usuário, incluindo dose, horário e período ativo do tratamento. É também a base para gerar notificações e lembretes.
+
 
 | Atributo             | Tipo      | Descrição |
 |----------------------|-----------|-----------|
@@ -114,7 +113,7 @@ Representa um medicamento agendado para um usuário, incluindo dose, horário e 
 ---
 
 ## Tabela: TRATAMENTOS
-Armazena padrões de repetição / recorrência associados a um medicamento (por exemplo: "3x ao dia por 7 dias"). É útil para reconstruir agendamentos futuros.
+
 
 | Atributo        | Tipo   | Descrição |
 |-----------------|--------|-----------|
@@ -127,7 +126,6 @@ Armazena padrões de repetição / recorrência associados a um medicamento (por
 ---
 
 ## Tabela: HISTORICO
-Representa um agrupador de eventos clínicos relacionados ao uso de medicamentos de um usuário (tomas realizadas, doses esquecidas, etc.). Serve para gerar relatórios de adesão.
 
 | Atributo    | Tipo      | Descrição |
 |-------------|-----------|-----------|
@@ -139,7 +137,7 @@ Representa um agrupador de eventos clínicos relacionados ao uso de medicamentos
 ---
 
 ## Tabela: DOSE_CONFIRMADA
-Registra cada evento de confirmação de dose. Cada linha representa um momento específico em que o usuário marcou uma dose como "tomada", "esquecida" ou deixou "pendente". Essas informações podem ser usadas depois para relatórios clínicos ou acompanhamento familiar.
+
 
 | Atributo            | Tipo      | Descrição |
 |---------------------|-----------|-----------|
@@ -152,7 +150,7 @@ Registra cada evento de confirmação de dose. Cada linha representa um momento 
 ---
 
 ## Tabela: NOTIFICACAO_AGENDADA
-Registra um lembrete que o app agenda para avisar o usuário de tomar um medicamento em um determinado horário. Também guarda o estado dessa notificação para saber se ela já disparou, foi cancelada, etc.
+
 
 | Atributo         | Tipo      | Descrição |
 |------------------|-----------|-----------|
@@ -165,7 +163,7 @@ Registra um lembrete que o app agenda para avisar o usuário de tomar um medicam
 ---
 
 ## Tabela: CONFIG_APP
-Guarda informações globais de execução do aplicativo. Ela existe para implementar o onboarding (primeiro acesso / boas-vindas) e o bloqueio de "você precisa cadastrar um perfil antes de usar".
+
 
 | Atributo             | Tipo  | Descrição |
 |----------------------|-------|-----------|
