@@ -89,7 +89,7 @@ Representa um perfil cadastrado no aplicativo (por exemplo, "João", "Minha mãe
 | nome            | string  | Nome do usuário. |
 | sobrenome       | string  | Sobrenome do usuário. |
 | sexo            | string  | Sexo do usuário (`masculino`, `feminino`, `outro`). |
-| pin             | string  | PIN usado apenas para autenticação ao excluir perfil / ações sensíveis. |
+| pin             | string  | PIN usado apenas para autenticação ao excluir perfil. |
 | temaPreferido   | string  | Preferência de tema visual do aplicativo para este usuário (`CLARO`, `ESCURO`, `SISTEMA`). |
 
 ---
@@ -102,8 +102,8 @@ Representa um medicamento agendado para um usuário, incluindo dose, horário e 
 | id                   | int       | Identificador único do medicamento (PK). |
 | usuarioId            | int       | Identificador do usuário associado (FK → USUARIO.id). |
 | nome                 | string    | Nome do medicamento. |
-| tipo                 | string    | Tipo de medicamento (ex.: comprimido, cápsula, xarope, spray nasal etc.). |
-| dose                 | string    | Dosagem do medicamento (ex.: `10 ml`, `1 comprimido`). |
+| tipo                 | string    | Tipo de medicamento (ex.: comprimido, cápsula, xarope, dose.). |
+| dose                 | string    | Dosagem do medicamento (ex.: `10 ml`). |
 | dataHoraAgendamento  | datetime  | Data e hora agendada para tomar a dose. |
 | dataInicio           | date      | Data de início do tratamento. |
 | dataFim              | date      | Data de fim do tratamento. |
@@ -134,7 +134,7 @@ Representa um agrupador de eventos clínicos relacionados ao uso de medicamentos
 | id          | int       | Identificador único do histórico (PK). |
 | usuarioId   | int       | Identificador do usuário relacionado (FK → USUARIO.id). |
 | criadoEm    | datetime  | Data e hora em que o histórico foi criado. |
-| observacao  | string    | Observações adicionais registradas no histórico (ex.: "médico alterou dose", "relatou enjoo"). |
+
 
 ---
 
