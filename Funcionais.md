@@ -1,6 +1,6 @@
 > ## RF01
 
-<img width="553" height="372" alt="image" src="https://github.com/user-attachments/assets/70fcb5a7-961d-4de0-9063-3428861fd5fe" />
+<img width="495" height="412" alt="image" src="https://github.com/user-attachments/assets/61332488-ccce-417f-abbd-3632a4895a3f" />
 
  ## Diagrama de Sequencia
 
@@ -33,7 +33,7 @@ sequenceDiagram
 
 > ## RF02
 
-<img width="623" height="400" alt="image" src="https://github.com/user-attachments/assets/c489c279-1f19-4e95-a145-022cb6302ab5" />
+<img width="554" height="482" alt="image" src="https://github.com/user-attachments/assets/06184aa8-5948-466d-a89b-5df824c55c28" />
 
 ##  Diagrama de Sequencia
 
@@ -60,7 +60,7 @@ sequenceDiagram
 
 > ## RF03
 
-<img width="586" height="507" alt="image" src="https://github.com/user-attachments/assets/47d876f1-6e4c-4ea0-8699-a8b7ea4aa7e2" />
+<img width="521" height="543" alt="image" src="https://github.com/user-attachments/assets/6f94173a-3105-42e5-9b64-e1c9aafa25b3" />
 
 ##  Diagrama de Sequencia
 
@@ -104,7 +104,7 @@ sequenceDiagram
 
 > ## RF04 
 
-<img width="680" height="474" alt="image" src="https://github.com/user-attachments/assets/5517f6db-1369-40db-b666-39060a1e2904" />
+<img width="539" height="493" alt="image" src="https://github.com/user-attachments/assets/288216c7-deb2-4445-b4f6-8736d9a2d21a" />
 
 ##  Diagrama de Sequencia
 
@@ -136,7 +136,7 @@ sequenceDiagram
 
 >  ## RF05
 
-<img width="719" height="487" alt="image" src="https://github.com/user-attachments/assets/d3617d24-48e0-425f-92fd-bd8fad3a3a40" />
+<img width="575" height="504" alt="image" src="https://github.com/user-attachments/assets/ef7b88df-f6e1-4899-b95f-0af7f276e658" />
 
 ##  Diagrama de Sequencia
 
@@ -160,7 +160,7 @@ sequenceDiagram
 `````
 >  ## RF06
 
-<img width="515" height="483" alt="image" src="https://github.com/user-attachments/assets/1b54543d-1ccd-4fec-81d2-4d511f1c1362" />
+<img width="549" height="510" alt="image" src="https://github.com/user-attachments/assets/91df5560-001a-427c-856c-4417e666e7fa" />
 
 ##  Diagrama de Sequencia
 
@@ -173,7 +173,7 @@ sequenceDiagram
     participant DatabaseHelper
     participant BancoDeDados
 
-    Usuario ->> ConfigurarPerfilPage (UI): Preenche dados do perfil<br/>(nome, sobrenome, sexo, PIN)
+    Usuario ->> ConfigurarPerfilPage (UI): Preenche dados do perfil<br/>(nome, sobrenome, sexo)
     ConfigurarPerfilPage (UI) ->> EstadoConfigurarPerfil: onSalvarPerfil()
     EstadoConfigurarPerfil ->> DatabaseHelper: insertUsuario(Usuario)
     DatabaseHelper ->> BancoDeDados: INSERT INTO Usuario
@@ -188,7 +188,7 @@ sequenceDiagram
 
 >  ## RF07
 
-<img width="516" height="491" alt="image" src="https://github.com/user-attachments/assets/51203c2d-3711-4e7e-9abc-d0614192916f" />
+<img width="549" height="502" alt="image" src="https://github.com/user-attachments/assets/a49d2510-c08d-4be1-8836-1613c8476dfb" />
 
 ##  Diagrama de Sequencia
 
@@ -212,7 +212,7 @@ sequenceDiagram
 
 >  ## RF08
 
-<img width="519" height="440" alt="image" src="https://github.com/user-attachments/assets/1649a080-f1da-4e03-9af8-231e2584b51b" />
+<img width="548" height="582" alt="image" src="https://github.com/user-attachments/assets/77c04df2-652a-4794-9bec-7339c9fd2bd2" />
 
 ##  Diagrama de Sequencia
 
@@ -239,7 +239,7 @@ sequenceDiagram
 
 >  ## RF09
 
-<img width="517" height="507" alt="image" src="https://github.com/user-attachments/assets/8069b34e-06ee-4ba7-b29b-b7faa027ba42" />
+<img width="512" height="574" alt="image" src="https://github.com/user-attachments/assets/7e355412-d50a-4e55-9045-c0986fd27488" />
 
 ##  Diagrama de Sequencia
 
@@ -270,33 +270,6 @@ sequenceDiagram
 `````
 
 >  ## RF10
-
-<img width="516" height="498" alt="image" src="https://github.com/user-attachments/assets/f792beb9-dc90-4475-827e-2d5f6f73bf1b" />
-
-##  Diagrama de Sequencia
-
-````mermaid
-
-sequenceDiagram
-    actor Usuario
-    participant ConfigurarPerfilPage (UI)
-    participant EstadoConfigurarPerfil
-    participant DatabaseHelper
-    participant BancoDeDados
-
-    Usuario ->> ConfigurarPerfilPage (UI): Informa dados do perfil (nome, sobrenome, sexo, PIN)
-    ConfigurarPerfilPage (UI) ->> EstadoConfigurarPerfil: onSalvarPerfil(dadosPerfil)
-    EstadoConfigurarPerfil ->> DatabaseHelper: insertUsuario(perfil+PIN)
-    DatabaseHelper ->> BancoDeDados: INSERT INTO Usuario(nome, sobrenome, sexo, pin)
-    BancoDeDados -->> DatabaseHelper: Retorna id do usuário criado
-    DatabaseHelper -->> EstadoConfigurarPerfil: Sucesso (id gerado)
-    EstadoConfigurarPerfil ->> ConfigurarPerfilPage (UI): setState() atualiza lista de perfis
-    ConfigurarPerfilPage (UI) -->> Usuario: Exibe mensagem "Perfil criado com sucesso"
-
-
-````
-
->  ## RF11
 
 <img width="548" height="464" alt="image" src="https://github.com/user-attachments/assets/24a69d43-b21e-498b-a894-33ef82df6a8e" />
 
@@ -334,7 +307,7 @@ sequenceDiagram
 
 ````
 
->  ## RF12
+>  ## RF11
 
 <img width="547" height="472" alt="image" src="https://github.com/user-attachments/assets/10320a41-bd45-4678-9bc3-345830553028" />
 
@@ -361,7 +334,7 @@ sequenceDiagram
 
 ````
 
->  ## RF13
+>  ## RF12
 
 <img width="547" height="528" alt="image" src="https://github.com/user-attachments/assets/c60ba254-5389-4545-850c-ee8f49e810e8" />
 
