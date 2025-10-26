@@ -296,4 +296,104 @@ sequenceDiagram
 
 ````
 
+>  ## RF11
 
+<img width="548" height="464" alt="image" src="https://github.com/user-attachments/assets/24a69d43-b21e-498b-a894-33ef82df6a8e" />
+
+##  Diagrama de Sequencia
+
+````mermaid
+
+sequenceDiagram
+    actor Usuario
+    participant Main as Main.dart
+    participant Onboarding as OnboardingPage (UI)
+    participant ConfigPerfil as ConfigurarPerfilPage (UI)
+    participant Estado as EstadoConfigurarPerfil
+    participant DBHelper as DatabaseHelper
+    participant Banco as BancoDeDados
+
+    Usuario ->> Main: Abre o aplicativo pela primeira vez
+    Main ->> SharedPreferences: Verifica flag "onboarding_completed"
+    SharedPreferences -->> Main: Retorna false (primeiro acesso)
+    Main ->> Onboarding: Exibe mensagens de boas-vindas
+    Usuario ->> Onboarding: Clica em "Começar"
+    Onboarding ->> ConfigPerfil: Navega para criação do perfil
+    Usuario ->> ConfigPerfil: Informa nome, sobrenome, sexo e PIN
+    ConfigPerfil ->> Estado: onSalvarPerfil(dadosPerfil)
+    Estado ->> DBHelper: insertUsuario(perfil+PIN)
+    DBHelper ->> Banco: INSERT INTO Usuario(nome, sobrenome, sexo, pin)
+    Banco -->> DBHelper: Retorna id do usuário criado
+    DBHelper -->> Estado: Sucesso (id gerado)
+    Estado ->> SharedPreferences: Salva usuário selecionado
+    Estado ->> ConfigPerfil: setState() atualiza lista de perfis
+    ConfigPerfil -->> Usuario: Exibe mensagem "Perfil criado com sucesso"
+    Main ->> SharedPreferences: Define onboarding_completed = true
+    Main ->> HomePage: Abre tela inicial com perfil ativo
+
+
+````
+
+>  ## RF12
+
+<img width="547" height="472" alt="image" src="https://github.com/user-attachments/assets/10320a41-bd45-4678-9bc3-345830553028" />
+
+
+##  Diagrama de Sequencia
+
+````mermaid
+
+sequenceDiagram
+    actor Usuario
+    participant Config as ConfiguracoesPage (UI)
+    participant EstadoTema as EstadoTema
+    participant Shared as SharedPreferences
+    participant App as MaterialApp
+
+    Usuario ->> Config: Acessa tela de configurações
+    Config ->> SwitchTema: Exibe botão "Tema escuro"
+    Usuario ->> SwitchTema: Alterna o modo (claro/escuro)
+    SwitchTema ->> EstadoTema: onThemeChanged(value)
+    EstadoTema ->> Shared: Salva tema preferido ("dark" / "light")
+    EstadoTema ->> App: Aplica novo ThemeMode
+    App -->> TodasPags: Atualiza interface com o novo tema
+    Config -->> Usuario: Exibe interface atualizada imediatamente
+
+````
+
+>  ## RF13
+
+<img width="547" height="528" alt="image" src="https://github.com/user-attachments/assets/c60ba254-5389-4545-850c-ee8f49e810e8" />
+
+
+##  Diagrama de Sequencia
+
+````mermaid
+
+sequenceDiagram
+    actor Usuario
+    participant Home as HomePage (UI)
+    participant Card as CardMedicamento
+    participant Estado as EstadoHomePage
+    participant Clipboard as Clipboard / SharePlus
+
+    Usuario ->> Home: Visualiza lista de medicamentos
+    Usuario ->> Card: Clica no menu "⋮"
+    Card ->> Estado: _mostrarOpcoesMedicamento(med)
+    Estado ->> Opcoes: Exibe "Copiar texto" e "Compartilhar"
+    Usuario ->> Opcoes: Escolhe uma das opções
+
+    alt opção == "Copiar texto"
+        Estado ->> _gerarTextoMedicamentos: Monta texto com nome, dose, horários e datas
+        _gerarTextoMedicamentos -->> Estado: Retorna string formatada
+        Estado ->> Clipboard: Copia texto para área de transferência
+        Clipboard -->> Usuario: Exibe mensagem "Resumo copiado!"
+    else opção == "Compartilhar"
+        Estado ->> _gerarTextoMedicamentos: Monta texto com nome, dose, horários e datas
+        Estado ->> SharePlus: Abre menu de compartilhamento do sistema
+        SharePlus -->> Usuario: Escolhe app (WhatsApp, E-mail, etc.)
+        SharePlus -->> Usuario: Envia resumo do medicamento
+    end
+
+
+````
