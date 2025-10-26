@@ -249,22 +249,26 @@ sequenceDiagram
     actor Usuario
     participant ConfigurarPerfilPage (UI)
     participant EstadoConfigurarPerfil
+    participant LocalAuth as LocalAuthentication
     participant DatabaseHelper
     participant BancoDeDados
     participant SharedPreferences
 
-    Usuario ->> ConfigurarPerfilPage (UI): Solicita exclusão de perfil<br/>(informa PIN)
-    ConfigurarPerfilPage (UI) ->> EstadoConfigurarPerfil: onExcluirPerfil(usuario, pin)
-    EstadoConfigurarPerfil ->> EstadoConfigurarPerfil: autentica PIN
-    alt PIN válido
+    Usuario ->> ConfigurarPerfilPage (UI): Solicita exclusão de um perfil
+    ConfigurarPerfilPage (UI) ->> EstadoConfigurarPerfil: onExcluirPerfil(usuario)
+    EstadoConfigurarPerfil ->> LocalAuth: Solicita autenticação biométrica/PIN do dispositivo
+    LocalAuth -->> EstadoConfigurarPerfil: Retorna resultado da autenticação
+
+    alt Autenticação bem-sucedida
         EstadoConfigurarPerfil ->> DatabaseHelper: deleteUsuario(usuario.id)
-        DatabaseHelper ->> BancoDeDados: DELETE FROM Usuario WHERE id=usuario.id
-        BancoDeDados -->> DatabaseHelper: sucesso
-        EstadoConfigurarPerfil ->> SharedPreferences: remove perfil ativo (se necessário)
-        EstadoConfigurarPerfil ->> ConfigurarPerfilPage (UI): setState() atualiza lista
-        ConfigurarPerfilPage (UI) -->> Usuario: Exibe mensagem "Perfil removido"
-    else PIN inválido
-        EstadoConfigurarPerfil ->> ConfigurarPerfilPage (UI): Exibe mensagem "PIN incorreto"
+        DatabaseHelper ->> BancoDeDados: DELETE FROM Usuario WHERE id = usuario.id
+        BancoDeDados -->> DatabaseHelper: Confirma exclusão
+        DatabaseHelper -->> EstadoConfigurarPerfil: Sucesso
+        EstadoConfigurarPerfil ->> SharedPreferences: Remove perfil ativo (se necessário)
+        EstadoConfigurarPerfil ->> ConfigurarPerfilPage (UI): setState() atualiza lista de perfis
+        ConfigurarPerfilPage (UI) -->> Usuario: Exibe mensagem "Perfil removido com sucesso"
+    else Autenticação falhou ou cancelada
+        EstadoConfigurarPerfil ->> ConfigurarPerfilPage (UI): Exibe mensagem "Autenticação não confirmada"
     end
 
 `````
