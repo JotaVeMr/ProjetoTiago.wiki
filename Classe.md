@@ -8,16 +8,15 @@
 
 classDiagram
 
-%% ================== CLASSES DE DOMÍNIO PRINCIPAIS ==================
+%% ================== CLASSES DE DOMÍNIO ==================
 
 class Usuario {
   +id: int?
   +nome: String
   +sobrenome: String
-  +sexo: Sexo
-  +pin: String
-  +nomeCompleto(): String
-  +autenticarParaExclusao(pin: String): bool
+  +sexo: String
+  +pin: String?
+  +getNomeCompleto(): String
 }
 
 class Medicamento {
@@ -32,11 +31,7 @@ class Medicamento {
   +isTaken: bool
   +isIgnored: bool
   +isPendente: bool
-  +scheduledDateTime(): DateTime
   +scheduledTimeOfDay(): TimeOfDay
-  +marcarTomado(): void
-  +marcarEsquecido(): void
-  +marcarPendenteAutomatico(agora: DateTime): void
   +pertenceAoDia(dia: DateTime): bool
 }
 
@@ -44,7 +39,7 @@ class Historico {
   +id: int?
   +usuarioId: int
   +criadoEm: DateTime
-  +adicionarEventoDose(ev: DoseConfirmada): void
+  +adicionarEvento(): void
   +obterEventos(): List~DoseConfirmada~
 }
 
@@ -56,59 +51,51 @@ class DoseConfirmada {
   +status: StatusDose
 }
 
-%% ================== FUNCIONALIDADES NOVAS ==================
+%% ================== SERVIÇOS DO APLICATIVO ==================
 
-class Onboarding {
-  +PrimeiraVez: bool
-  +PerfilCadastrado: bool
+class OnboardingService {
+  +primeiraVez: bool
   +exibirBoasVindas(): void
-  +exigirCadastroPerfil(): void
+  +verificarCadastroInicial(): bool
 }
 
-class Tema  {
-  +temaAtual: Tema 
-  +aplicarTema(modo: Tema ): void
-  +salvarPreferencia(modo: Tema ): void
-  +carregarPreferencia(): Tema 
+class TemaService {
+  +temaAtual: Tema
+  +alternarTema(modo: Tema): void
+  +salvarPreferencia(): void
+  +carregarPreferencia(): Tema
 }
 
 class CompartilhamentoService {
-  +gerarResumoMedicamentos(u: Usuario, meds: List~Medicamento~, dia: DateTime?, inicio: DateTime?, fim: DateTime?): String
-  +copiarParaAreaDeTransferencia(texto: String): void
-  +compartilharViaApps(texto: String): void
+  +gerarResumoMedicamentos(u: Usuario, meds: List~Medicamento~): String
+  +copiarParaClipboard(texto: String): void
+  +compartilhar(texto: String): void
 }
 
-class NotificacaoService {
-  +agendarLembrete(med: Medicamento, quando: DateTime): void
-  +reagendarDepoisEdicao(med: Medicamento): void
-  +cancelarLembrete(medicamentoId: int): void
-  +dispararNotificacaoAgora(med: Medicamento): void
-  +registrarAcaoUsuario(medicamentoId: int, acao: AcaoNotificacao): void
-}
-
-class NotificacaoAgendada {
-  +id: int?
-  +medicamentoId: int
-  +horarioDisparo: DateTime
-  +statusEnvio: StatusEnvioNotificacao
-  +acaoPadrao: AcaoDefaultNotificacao
+class NotificationService {
+  +init(): Future~bool~
+  +scheduleNotification(id: int, title: String, body: String, data: DateTime): void
+  +cancelNotification(id: int): void
+  +cancelAllNotifications(): void
+  +showInstantNotification(title: String, body: String): void
 }
 
 class PerfilService {
   +perfilAtivo: Usuario?
   +selecionarPerfil(u: Usuario): void
-  +trocarPerfil(u: Usuario): void
-  +removerPerfilComPin(u: Usuario, pin: String): bool
+  +removerPerfilAutenticado(u: Usuario): bool
 }
 
-%% ================== ENUMS ==================
+%% ================== ENTIDADES COMPLEMENTARES ==================
 
-class Sexo {
-  <<enumeration>>
-  masculino
-  feminino
-  outro
+class NotificacaoAgendada {
+  +id: int?
+  +medicamentoId: int
+  +horarioDisparo: DateTime
+  +status: StatusEnvioNotificacao
 }
+
+%% ================== ENUMERAÇÕES ==================
 
 class StatusDose {
   <<enumeration>>
@@ -124,13 +111,6 @@ class Tema {
   SISTEMA
 }
 
-class AcaoNotificacao {
-  <<enumeration>>
-  TOMAR_AGORA
-  ADIAR
-  ESQUECIDO
-}
-
 class StatusEnvioNotificacao {
   <<enumeration>>
   AGENDADA
@@ -138,30 +118,19 @@ class StatusEnvioNotificacao {
   CANCELADA
 }
 
-class AcaotNotificacao {
-  <<enumeration>>
-  TOMAR
-  ADIAR
-  IGNORAR
-}
-
 %% ================== RELACIONAMENTOS ==================
 
 Usuario "1" o-- "0..*" Medicamento : possui
 Usuario "1" o-- "0..1" Historico : tem
-
-Historico "1" --> "0..*" DoseConfirmada : agrega
 Medicamento "1" --> "0..*" DoseConfirmada : gera
-
+Historico "1" --> "0..*" DoseConfirmada : armazena
 Medicamento "1" --> "0..*" NotificacaoAgendada : agenda
 
+OnboardingService ..> Usuario : inicializa
+TemaService ..> Usuario : aplica preferências
 PerfilService ..> Usuario : gerencia
-Onboarding ..> Usuario : exige cadastro inicial
-Tema..> Usuario : aplica tema
 CompartilhamentoService ..> Medicamento : gera resumo
-NotificacaoService ..> Medicamento : agenda lembrete
-NotificacaoService ..> NotificacaoAgendada : controla envio
-
+NotificationService ..> Medicamento : envia lembrete
 ````
 
 ***
