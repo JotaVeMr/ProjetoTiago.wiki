@@ -374,3 +374,50 @@ sequenceDiagram
 
 
 ````
+
+>  ## RF13
+
+<img width="684" height="654" alt="image" src="https://github.com/user-attachments/assets/8a8f9c12-3c09-4f85-b26e-efb2fc63fc20" />
+
+
+##  Diagrama de Sequencia
+
+````mermaid
+
+sequenceDiagram
+    actor Usuario
+    participant MedicamentoPage (UI)
+    participant EstadoMedicamento
+    participant NotificationService
+    participant SistemaOperacional
+    participant HistoricoController
+    participant BancoDeDados
+
+    %% Cadastro ou edição de medicamento
+    Usuario ->> MedicamentoPage (UI): Informa dados do medicamento (nome, dose, horário, tipo de notificação)
+    MedicamentoPage (UI) ->> EstadoMedicamento: onSalvarMedicamento(dadosMedicamento)
+    EstadoMedicamento ->> NotificationService: scheduleNotification(med, dataHoraAgendada)
+    NotificationService ->> SistemaOperacional: Solicita agendamento de notificação local
+    SistemaOperacional -->> NotificationService: Confirma agendamento
+    NotificationService -->> EstadoMedicamento: Retorna sucesso no agendamento
+    EstadoMedicamento ->> MedicamentoPage (UI): Exibe mensagem "Notificação agendada com sucesso"
+
+    %% Momento do disparo
+    SistemaOperacional ->> Usuario: Exibe notificação "Hora do medicamento: Benegrip 10ml"
+    
+    alt Usuário confirma ação "Tomar"
+        Usuario ->> SistemaOperacional: Seleciona ação "Tomar"
+        SistemaOperacional ->> NotificationService: Envia callback de ação
+        NotificationService ->> HistoricoController: registrarDoseTomada(med)
+        HistoricoController ->> BancoDeDados: INSERT em DOSE_CONFIRMADA(status=TOMADO)
+        BancoDeDados -->> HistoricoController: Sucesso
+        HistoricoController -->> NotificationService: Retorna confirmação registrada
+        NotificationService -->> Usuario: Exibe mensagem "Dose marcada como tomada"
+    else Usuário ignora notificação
+        SistemaOperacional ->> NotificationService: Timeout ou ignorado
+        NotificationService ->> HistoricoController: registrarDosePendente(med)
+        HistoricoController ->> BancoDeDados: UPDATE DOSE_CONFIRMADA(status=PENDENTE)
+        HistoricoController -->> NotificationService: Atualização concluída
+    end
+
+````
