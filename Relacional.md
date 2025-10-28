@@ -50,7 +50,6 @@ erDiagram
         int      id                  PK
         int      medicamentoId       FK
         datetime horarioDisparo
-        string   statusEnvio         "AGENDADA|DISPARADA|CANCELADA"
         string   tipo                "NO_HORARIO|NAO_NOTIFICAR"
     }
 
@@ -116,7 +115,6 @@ erDiagram
 | medicamentoId   | int    | Identificador do medicamento associado (FK → MEDICAMENTO.id). |
 | inicio          | string | Início planejado do ciclo de repetição (pode representar data/hora). |
 | fim             | string | Fim planejado do ciclo de repetição. |
-| repeticao       | string | Regra de repetição (ex.: "a cada 8h", "1x/dia", "toda noite"). |
 
 ---
 
@@ -152,8 +150,6 @@ erDiagram
 | id               | int       | Identificador único da notificação (PK). |
 | medicamentoId    | int       | Medicamento associado a esse lembrete (FK → MEDICAMENTO.id). |
 | horarioDisparo   | datetime  | Data e hora em que a notificação deve ser disparada no dispositivo. |
-| statusEnvio      | string    | Situação atual da notificação: `AGENDADA`, `DISPARADA`, `CANCELADA`. |
-| acaoPadrao       | string    | Ação sugerida ao usuário quando a notificação dispara: `TOMAR`, `ADIAR`, `IGNORAR`. |
 
 ---
 
@@ -163,5 +159,5 @@ erDiagram
 | Atributo             | Tipo  | Descrição |
 |----------------------|-------|-----------|
 | id                   | int   | Identificador único da configuração (PK). Geralmente haverá apenas um registro. |
-| firstRun             | bool  | Indica se é a primeira vez que o aplicativo está sendo executado (`true` na primeira abertura). |
-| hasPerfilCadastrado  | bool  | Indica se já existe pelo menos um usuário cadastrado. Se `false`, o app exige o cadastro imediato de perfil. |
+| PrimeiraVez| bool  | Indica se é a primeira vez que o aplicativo está sendo executado (`true` na primeira abertura). |
+| PerfilCadastrado  | bool  | Indica se já existe pelo menos um usuário cadastrado. Se `false`, o app exige o cadastro imediato de perfil. |
