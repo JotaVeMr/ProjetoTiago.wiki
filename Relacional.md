@@ -24,7 +24,7 @@ erDiagram
         string   nome
         string   tipo                "Comprimido|Cápsula|Xarope|Dose"
         string   dose
-        text     dataHoraAgendamento "ISO8601"
+        text     dataHoraAgendamento 
         text     dataInicio          "yyyy-MM-dd"
         text     dataFim             "yyyy-MM-dd"
         bool     isTaken             "0|1 - tomado"
@@ -51,7 +51,7 @@ erDiagram
         int      medicamentoId       FK
         datetime horarioDisparo
         string   statusEnvio         "AGENDADA|DISPARADA|CANCELADA"
-        string   tipo                "NO_HORARIO|ADIADA|NAO_NOTIFICAR"
+        string   tipo                "NO_HORARIO|NAO_NOTIFICAR"
     }
 
     CONFIG_APP {
