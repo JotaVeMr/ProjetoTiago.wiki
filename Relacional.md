@@ -8,72 +8,67 @@
 ```mermaid
 
 erDiagram
+    %% ===================== TABELAS PRINCIPAIS =====================
+
     USUARIO {
-        int      id                   PK
+        int      id                  PK
         string   nome
         string   sobrenome
-        string   sexo                 "masculino|feminino|outro"
-        string   pin                  "pode ser vazio"
-        string   temaPreferido        "CLARO|ESCURO|SISTEMA"
+        string   sexo                "masculino|feminino|outro"
+        string   temaPreferido       "CLARO|ESCURO|SISTEMA"
     }
 
     MEDICAMENTO {
-        int      id                   PK
-        int      usuarioId            FK
+        int      id                  PK
+        int      usuarioId           FK
         string   nome
-        string   tipo
+        string   tipo                "Comprimido|Cápsula|Xarope|Dose"
         string   dose
-        text     dataHoraAgendamento  "ISO8601"
-        text     dataInicio           "yyyy-MM-dd"
-        text     dataFim              "yyyy-MM-dd"
-        bool     isTaken              "0|1"
-        bool     isIgnored            "0|1"
-        bool     isPendente           "0|1"
-    }
-
-    TRATAMENTOS {
-        int      id                   PK
-        int      medicamentoId        FK
-        text     inicio
-        text     fim
-        text     repeticao
+        text     dataHoraAgendamento "ISO8601"
+        text     dataInicio          "yyyy-MM-dd"
+        text     dataFim             "yyyy-MM-dd"
+        bool     isTaken             "0|1 - tomado"
+        bool     isIgnored           "0|1 - ignorado"
+        bool     isPendente          "0|1 - pendente"
     }
 
     HISTORICO {
-        int      id                   PK
-        int      usuarioId            FK
+        int      id                  PK
+        int      usuarioId           FK
         datetime criadoEm
     }
 
     DOSE_CONFIRMADA {
-        int      id                   PK
-        int      medicamentoId        FK
-        int      historicoId          FK
+        int      id                  PK
+        int      medicamentoId       FK
+        int      historicoId         FK
         datetime horarioConfirmacao
-        string   status               "TOMADO|ESQUECIDO|PENDENTE"
+        string   status              "TOMADO|ESQUECIDO|PENDENTE"
     }
 
-    NOTIFICACAO_AGENDADA {
-        int      id                   PK
-        int      medicamentoId        FK
+    NOTIFICACAO {
+        int      id                  PK
+        int      medicamentoId       FK
         datetime horarioDisparo
-        string   statusEnvio          "AGENDADA|DISPARADA|CANCELADA"
-        string   acaoPadrao           "TOMAR|ADIAR|IGNORAR"
+        string   statusEnvio         "AGENDADA|DISPARADA|CANCELADA"
+        string   tipo                "NO_HORARIO|ADIADA|NAO_NOTIFICAR"
     }
 
     CONFIG_APP {
-        int      id                   PK
-        bool     PrimeiroAcesso "true/false"
-        bool     PerfilCadastrado  "true/false"
+        int      id                  PK
+        bool     primeiroAcesso       "true/false"
+        bool     perfilCadastrado     "true/false"
+        datetime ultimaAtualizacao
     }
 
-    %% RELACIONAMENTOS
+    %% ===================== RELACIONAMENTOS =====================
+
     USUARIO           ||--o{ MEDICAMENTO          : possui
-    USUARIO           ||--o{ HISTORICO            : possui
-    MEDICAMENTO       ||--o{ TRATAMENTOS          : define
+    USUARIO           ||--o{ HISTORICO            : tem
+    MEDICAMENTO       ||--o{ DOSE_CONFIRMADA      : gera
     HISTORICO         ||--o{ DOSE_CONFIRMADA      : registra
-    MEDICAMENTO       ||--o{ DOSE_CONFIRMADA      : confirma
-    MEDICAMENTO       ||--o{ NOTIFICACAO_AGENDADA : agenda
+    MEDICAMENTO       ||--o{ NOTIFICACAO          : agenda
+    CONFIG_APP        ||--|| USUARIO              : controlaPreferencias
 
 ````
 ***
