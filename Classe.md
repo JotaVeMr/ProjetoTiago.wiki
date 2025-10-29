@@ -291,18 +291,3 @@ NotificationService ..> Medicamento : envia lembrete
 
 ---
 
-## Enum: ACAODEFAULTNOTIFICACAO
-| Valor   | Descrição |
-|---------|-----------|
-| TOMAR   | Define "Tomar agora" como ação principal sugerida ao usuário. |
-| ADIAR   | Sugere adiar o lembrete para mais tarde. |
-| IGNORAR | Sugere ignorar aquela dose específica. |
-
----
-
-## Enum: ACAONOTIFICACAO
-| Valor            | Descrição |
-|------------------|-----------|
-| TOMAR_AGORA      | Usuário confirmou que tomou o medicamento agora através da própria notificação. |
-| ADIAR            | Usuário pediu para ser lembrado novamente mais tarde. |
-| MARCAR_ESQUECIDO | Usuário marcou aquela dose como esquecida diretamente pela notificação. |
