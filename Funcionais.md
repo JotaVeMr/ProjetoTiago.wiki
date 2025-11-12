@@ -1,6 +1,20 @@
 > ## RF01
 
-<img width="495" height="412" alt="image" src="https://github.com/user-attachments/assets/61332488-ccce-417f-abbd-3632a4895a3f" />
+| Campo            | Descrição |
+|------------------|-----------|
+| **Função**       | Exibir agenda diária de medicamentos |
+| **Descrição**    | O sistema deverá exibir ao usuário a agenda diária de medicamentos conforme a data selecionada. |
+| **Entradas**     | Data selecionada. |
+| **Origem**       | Evento de seleção de data gerado pela interface principal. |
+| **Saída**        | Agenda diária de medicamentos. |
+| **Destino**      | Componente visual da HomePage responsável pela exibição dos cards de medicamentos. |
+| **Ação**         | 1. O usuário seleciona uma data no calendário da tela inicial.<br>2. O sistema consulta o repositório local (SQLite/SharedPreferences) filtrando medicamentos cujo campo data corresponda à data selecionada.<br>3. A lista retornada é processada e os medicamentos são carregados dinamicamente na tela.<br>4. Caso não existam registros para a data, o sistema exibe a mensagem **“Nenhum medicamento para este dia”.** |
+| **Pré-condição** | O usuário deve ter medicamentos cadastrados. |
+| **Pós-condição** | O usuário visualiza os medicamentos da agenda diária. |
+| **Efeitos colaterais** | Nenhum. |
+
+
+
 
  ## Diagrama de Sequencia
 
@@ -33,7 +47,19 @@ sequenceDiagram
 
 > ## RF02
 
-<img width="554" height="482" alt="image" src="https://github.com/user-attachments/assets/06184aa8-5948-466d-a89b-5df824c55c28" />
+| Campo            | Descrição |
+|------------------|-----------|
+| **Função**       | Selecionar data no calendário |
+| **Descrição**    | O Aplicativo deverá permitir que o usuário selecione uma data no calendário para visualizar a agenda de medicamentos. |
+| **Entradas**     | Data selecionada. |
+| **Origem**       | Interação direta do usuário com o widget de calendário da HomePage. |
+| **Saída**        | Lista de medicamentos da data selecionada. |
+| **Destino**      | Controlador de estado da HomePage, responsável pela atualização da lista de medicamentos. |
+| **Ação**         | 1. O usuário toca em uma data no calendário exibido na HomePage.<br>2. O evento onDaySelected é acionado, armazenando a data no estado atual.<br>3. O sistema invoca o método de atualização da lista, filtrando medicamentos vinculados à data escolhida.<br>4. Caso o usuário não selecione manualmente uma data, a data atual do sistema é usada como padrão.<br>5. A interface exibe os medicamentos da data filtrada, atualizando a agenda diária. |
+| **Pré-condição** | O calendário deve estar renderizado corretamente na interface principal. |
+| **Pós-condição** | A data ativa é atualizada e a lista de medicamentos exibida corresponde à nova seleção. |
+| **Efeitos colaterais** | Nenhum. |
+
 
 ##  Diagrama de Sequencia
 
@@ -60,7 +86,19 @@ sequenceDiagram
 
 > ## RF03
 
-<img width="521" height="543" alt="image" src="https://github.com/user-attachments/assets/6f94173a-3105-42e5-9b64-e1c9aafa25b3" />
+| Campo            | Descrição |
+|------------------|-----------|
+| **Função**       | Adicionar novo medicamento |
+| **Descrição**    | O aplicativo deverá permitir ao usuário cadastrar novos medicamentos, incluindo nome, quantidade/dosagem, data e horário. |
+| **Entradas**     | Nome, quantidade/dosagem, data e horário do medicamento. |
+| **Origem**       | Formulário de cadastro acionado pelo botão “Adicionar Medicamento”. |
+| **Saída**        | Dados do novo medicamento registrados. |
+| **Destino**      | Banco de dados local (SQLite/SharedPreferences). |
+| **Ação**         | 1. O usuário toca no botão “Adicionar Medicamento”.<br>2. O aplicativo abre a tela de formulário (AdicionarMedicamentoPage).<br>3. O usuário insere as informações obrigatórias (nome, dose, data e horário).<br>4. Ao confirmar o cadastro, o sistema valida os campos.<br>5. Em caso de sucesso, cria um objeto Medicamento e o salva em armazenamento local.<br>6. Atualiza a lista de lembretes exibida na HomePage e agenda a notificação para o horário configurado.<br>7. Exibe uma mensagem de confirmação “Medicamento salvo com sucesso!”. |
+| **Pré-condição** | O usuário deve acionar o botão “Adicionar medicamento”. |
+| **Pós-condição** | O medicamento fica registrado e disponível na agenda. |
+| **Efeitos colaterais** | Nenhum. |
+
 
 ##  Diagrama de Sequencia
 
@@ -104,7 +142,19 @@ sequenceDiagram
 
 > ## RF04 
 
-<img width="539" height="493" alt="image" src="https://github.com/user-attachments/assets/288216c7-deb2-4445-b4f6-8736d9a2d21a" />
+| Campo            | Descrição |
+|------------------|-----------|
+| **Função**       | Confirmar dose tomada |
+| **Descrição**    | O sistema deverá permitir ao usuário confirmar que uma dose foi tomada. |
+| **Entradas**     | Confirmação do usuário. |
+| **Origem**       | Interação no card do medicamento (botão ou checkbox “Tomado”). |
+| **Saída**        | Registro de dose tomada. |
+| **Destino**      | Banco local (SharedPreferences/SQLite) e histórico do medicamento. |
+| **Ação**         | 1. O usuário toca no botão “Tomado” em um card de medicamento.<br>2. O sistema valida se a dose ainda está pendente.<br>3. Registra no armazenamento local a data e hora exata da confirmação.<br>4. Atualiza visualmente o card do medicamento, exibindo o status “Tomada”.<br>5. Caso a dose já tenha sido confirmada anteriormente, o sistema exibe a mensagem “Dose já registrada como tomada”. |
+| **Pré-condição** | A dose deve estar cadastrada e pendente. |
+| **Pós-condição** | A dose passa ao estado “Tomada” e o histórico é atualizado. |
+| **Efeitos colaterais** | Nenhum. |
+
 
 ##  Diagrama de Sequencia
 
@@ -136,7 +186,19 @@ sequenceDiagram
 
 >  ## RF05
 
-<img width="575" height="504" alt="image" src="https://github.com/user-attachments/assets/ef7b88df-f6e1-4899-b95f-0af7f276e658" />
+| Campo            | Descrição |
+|------------------|-----------|
+| **Função**       | Editar medicamento existente |
+| **Descrição**    | O aplicativo deverá permitir que o usuário edite as informações de um medicamento previamente cadastrado. |
+| **Entradas**     | Nome, quantidade/dosagem, data e horário atualizados. |
+| **Origem**       | Ação do usuário ao selecionar a opção de editar em um card de medicamento. |
+| **Saída**        | Medicamento atualizado com as novas informações registradas. |
+| **Destino**      | Banco de dados local (SQLite/SharedPreferences). |
+| **Ação**         | 1. O usuário toca na opção “Editar” em um card de medicamento.<br>2. O aplicativo abre a tela de edição preenchida com os dados atuais do medicamento.<br>3. O usuário altera as informações desejadas (nome, dose, data e horário).<br>4. O sistema valida os campos antes de salvar.<br>5. Em caso de sucesso, atualiza o objeto Medicamento no armazenamento local.<br>6. A HomePage é atualizada e reflete os novos dados do medicamento.<br>7. Exibe uma mensagem confirmando “Medicamento atualizado com sucesso!”. |
+| **Pré-condição** | O medicamento deve existir no banco local. |
+| **Pós-condição** | As novas informações são registradas e exibidas na interface. |
+| **Efeitos colaterais** | Nenhum. |
+
 
 ##  Diagrama de Sequencia
 
@@ -160,7 +222,19 @@ sequenceDiagram
 `````
 >  ## RF06
 
-<img width="549" height="510" alt="image" src="https://github.com/user-attachments/assets/91df5560-001a-427c-856c-4417e666e7fa" />
+| Campo            | Descrição |
+|------------------|-----------|
+| **Função**       | Cadastrar novo perfil |
+| **Descrição**    | O aplicativo permitirá criar um novo perfil de uso, associando nome, sobrenome e sexo. |
+| **Entradas**     | Dados do novo perfil (nome, sobrenome, sexo). |
+| **Origem**       | Interação do usuário na tela de “Configurar Perfil”. |
+| **Saída**        | Perfil criado e persistido localmente. |
+| **Destino**      | Banco de dados local (SQLite). |
+| **Ação**         | 1. O usuário acessa a tela “Adicionar Perfil”.<br>2. O sistema exibe o formulário para inserção dos dados (nome, sobrenome, sexo).<br>3. Após o preenchimento, o usuário confirma o cadastro.<br>4. O sistema valida os campos obrigatórios e cria um registro na tabela USUARIO.<br>5. O novo perfil é salvo no banco local e passa a estar disponível para seleção.<br>6. A interface retorna para a tela principal com a lista de perfis atualizada. |
+| **Pré-condição** | O aplicativo deve estar em funcionamento normal e com acesso ao banco local. |
+| **Pós-condição** | O novo perfil fica disponível na lista de perfis ativos. |
+| **Efeitos colaterais** | Nenhum. |
+
 
 ##  Diagrama de Sequencia
 
@@ -188,7 +262,19 @@ sequenceDiagram
 
 >  ## RF07
 
-<img width="549" height="502" alt="image" src="https://github.com/user-attachments/assets/a49d2510-c08d-4be1-8836-1613c8476dfb" />
+| Campo            | Descrição |
+|------------------|-----------|
+| **Função**       | Alternar entre perfis cadastrados |
+| **Descrição**    | Permitir que o usuário alterne o perfil ativo sem precisar reiniciar o aplicativo. |
+| **Entradas**     | Perfil selecionado pelo usuário. |
+| **Origem**       | Menu de seleção de perfis na interface principal. |
+| **Saída**        | Perfil ativo atualizado. |
+| **Destino**      | SharedPreferences (armazenamento do perfil atualmente em uso). |
+| **Ação**         | 1. O usuário acessa o seletor de perfis na parte superior da HomePage.<br>2. Seleciona um perfil diferente do atual.<br>3. O sistema atualiza o estado interno e salva o ID do novo perfil ativo em SharedPreferences.<br>4. Os dados exibidos (agenda, medicamentos, preferências) são recarregados conforme o novo perfil.<br>5. A interface principal é atualizada automaticamente com as informações do perfil selecionado. |
+| **Pré-condição** | Deve existir ao menos um perfil cadastrado. |
+| **Pós-condição** | O aplicativo passa a operar sob o novo perfil ativo. |
+| **Efeitos colaterais** | Nenhum. |
+
 
 ##  Diagrama de Sequencia
 
@@ -212,7 +298,19 @@ sequenceDiagram
 
 >  ## RF08
 
-<img width="548" height="582" alt="image" src="https://github.com/user-attachments/assets/77c04df2-652a-4794-9bec-7339c9fd2bd2" />
+| Campo            | Descrição |
+|------------------|-----------|
+| **Função**       | Visualizar, editar e remover perfis cadastrados |
+| **Descrição**    | Permitir que o usuário gerencie seus perfis, podendo editar informações ou removê-los. |
+| **Entradas**     | Ação de gerenciamento escolhida (editar ou remover). |
+| **Origem**       | Menu de gerenciamento acessado na tela de “Perfis”. |
+| **Saída**        | Lista de perfis atualizada. |
+| **Destino**      | Banco de dados local (SQLite). |
+| **Ação**         | 1. O usuário acessa a seção “Gerenciar Perfis”.<br>2. O sistema exibe todos os perfis cadastrados com opções de editar e remover.<br>3. Se o usuário optar por editar, o formulário do perfil é exibido com os dados preenchidos.<br>4. Após salvar, o sistema valida e atualiza as informações no banco local.<br>5. Se o usuário optar por remover, o aplicativo inicia o fluxo de autenticação (PIN, padrão ou biometria do dispositivo).<br>6. Após autenticação bem-sucedida, o perfil é removido do banco de dados.<br>7. A lista de perfis exibida na interface é recarregada, refletindo a alteração. |
+| **Pré-condição** | Devem existir perfis cadastrados. |
+| **Pós-condição** | A lista de perfis é atualizada de acordo com a ação realizada. |
+| **Efeitos colaterais** | Nenhum. |
+>
 
 ##  Diagrama de Sequencia
 
@@ -239,7 +337,19 @@ sequenceDiagram
 
 >  ## RF09
 
-<img width="512" height="574" alt="image" src="https://github.com/user-attachments/assets/7e355412-d50a-4e55-9045-c0986fd27488" />
+| Campo            | Descrição |
+|------------------|-----------|
+| **Função**       | Remover perfil cadastrado com autenticação local |
+| **Descrição**    | O sistema deverá exigir autenticação local (PIN, senha ou biometria do dispositivo) antes de excluir um perfil. |
+| **Entradas**     | Solicitação de remoção de perfil. |
+| **Origem**       | Ação do usuário na tela de gerenciamento de perfis. |
+| **Saída**        | Perfil removido definitivamente. |
+| **Destino**      | Banco de dados local (SQLite) e SharedPreferences (caso o perfil removido estivesse ativo). |
+| **Ação**         | 1. O usuário acessa “Gerenciar Perfis” e seleciona a opção “Remover” em um perfil.<br>2. O sistema aciona a API de autenticação local do dispositivo (LocalAuth do Flutter).<br>3. O usuário autentica via biometria, PIN ou senha do aparelho.<br>4. Caso a autenticação seja bem-sucedida, o sistema exclui o perfil da tabela USUARIO.<br>5. Se o perfil removido for o ativo, o sistema limpa a referência em SharedPreferences e retorna ao fluxo inicial de criação de perfil.<br>6. O aplicativo exibe a mensagem “Perfil removido com sucesso”.<br>7. Caso a autenticação falhe ou seja cancelada, o sistema aborta a exclusão e exibe “Autenticação Falha”. |
+| **Pré-condição** | Devem existir perfis cadastrados. |
+| **Pós-condição** | O perfil é removido e a interface atualizada. |
+| **Efeitos colaterais** | Nenhum. |
+
 
 ##  Diagrama de Sequencia
 
@@ -275,7 +385,19 @@ sequenceDiagram
 
 >  ## RF10
 
-<img width="548" height="464" alt="image" src="https://github.com/user-attachments/assets/24a69d43-b21e-498b-a894-33ef82df6a8e" />
+| Campo            | Descrição |
+|------------------|-----------|
+| **Função**       | Onboarding / Primeiro acesso obrigatório |
+| **Descrição**    | Ao abrir o aplicativo pela primeira vez, o sistema deverá exibir mensagens de boas-vindas e orientações iniciais de uso. Antes de liberar o uso normal, o app exigirá que o usuário cadastre pelo menos um perfil (ex.: “João”, “Minha mãe”). Sem perfil cadastrado, o app não avança. |
+| **Entradas**     | Nome, sobrenome, sexo e PIN do novo perfil. |
+| **Origem**       | Usuário (primeira execução do app). |
+| **Saída**        | Perfil inicial cadastrado e definido como perfil ativo no aplicativo. |
+| **Destino**      | Os dados do perfil são armazenados no banco local SQLite (usuários) e também referenciados em SharedPreferences como perfil ativo. Isso garante que o app saiba qual perfil está selecionado ao iniciar. |
+| **Ação**         | 1. O app detecta que é a primeira execução.<br>2. Exibe mensagens de boas-vindas e breve explicação de uso.<br>3. Solicita o cadastro de um perfil obrigatório.<br>4. Após salvar o perfil, o usuário é redirecionado para a tela principal já com esse perfil ativo. |
+| **Pré-condição** | O aplicativo está sendo aberto pela primeira vez **ou** ainda não existe nenhum perfil cadastrado. |
+| **Pós-condição** | Pelo menos um perfil válido existe e está ativo. O usuário pode navegar pelo app normalmente (agenda de medicamentos, etc.). |
+| **Efeitos colaterais** | Nenhum. |
+
 
 ##  Diagrama de Sequencia
 
@@ -313,7 +435,19 @@ sequenceDiagram
 
 >  ## RF11
 
-<img width="547" height="472" alt="image" src="https://github.com/user-attachments/assets/10320a41-bd45-4678-9bc3-345830553028" />
+| Campo            | Descrição |
+|------------------|-----------|
+| **Função**       | Selecionar e aplicar o tema visual do aplicativo (Claro, Escuro ou Seguir Sistema). |
+| **Descrição**    | O usuário poderá escolher manualmente se quer o app no modo claro, no modo escuro, ou deixar que o app siga automaticamente o modo definido pelo sistema operacional. |
+| **Entradas**     | Opção de tema escolhida: CLARO/ESCURO. |
+| **Origem**       | Usuário (tela de configurações). |
+| **Saída**        | Interface do aplicativo atualizada imediatamente com o tema selecionado. |
+| **Destino**      | A preferência de tema é salva localmente. Ela pode ser persistida em:<br>• SQLite, no campo temaPreferido da tabela USUARIO (cada perfil pode ter sua preferência); e/ou<br>• SharedPreferences para aplicação imediata. |
+| **Ação**         | 1. Usuário acessa Configurações / Tema.<br>2. Escolhe uma das opções de tema.<br>3. O aplicativo aplica o novo tema sem precisar reiniciar.<br>4. A preferência é salva para ser aplicada automaticamente em futuras aberturas. |
+| **Pré-condição** | Deve existir um perfil ativo carregado (para associar a preferência ao usuário atual). |
+| **Pós-condição** | O app passa a operar com o tema escolhido. Ao reabrir, o mesmo modo visual é usado sem pedir novamente. |
+| **Efeitos colaterais** | Alteração de contraste e cores da interface inteira (inclusive cards de medicamento, calendário, botões). |
+
 
 
 ##  Diagrama de Sequencia
@@ -340,7 +474,19 @@ sequenceDiagram
 
 >  ## RF12
 
-<img width="547" height="528" alt="image" src="https://github.com/user-attachments/assets/c60ba254-5389-4545-850c-ee8f49e810e8" />
+| Campo            | Descrição |
+|------------------|-----------|
+| **Função**       | Gerar um resumo dos medicamentos e permitir copiar o texto ou compartilhá-lo via outros aplicativos (WhatsApp, e-mail, SMS etc.). |
+| **Descrição**    | O aplicativo deverá montar automaticamente um texto com as informações relevantes do medicamento (nome, dose, horário, período do tratamento e status) e disponibilizar duas ações: Copiar texto (para área de transferência) e Compartilhar (abrir o menu nativo de compartilhamento do celular). |
+| **Entradas**     | Seleção de um ou mais medicamentos associados ao perfil ativo. |
+| **Origem**       | Usuário (interação no card do medicamento, no botão de opções “…”, dentro da interface). |
+| **Saída**        | Texto pronto com o resumo do(s) medicamento(s), pronto para enviar para um familiar, médico, cuidador etc. |
+| **Destino**      | O texto gerado não é gravado no banco. Ele é colocado:<br>• na área de transferência do dispositivo (quando o usuário escolhe “Copiar texto”), ou<br>• enviado ao mecanismo nativo de compartilhamento do sistema operacional (quando o usuário escolhe “Compartilhar”). |
+| **Ação**         | 1. Usuário abre o menu de opções do medicamento (3 pontinhos).<br>2. Escolhe “Copiar texto” ou “Compartilhar”.<br>3. O app gera o resumo com nome do paciente, nome do medicamento, dose, horário e período do tratamento.<br>4. O texto é copiado ou enviado para o app de destino escolhido. |
+| **Pré-condição** | Deve existir pelo menos um medicamento cadastrado para o perfil ativo. |
+| **Pós-condição** | O usuário tem em mãos (copiado ou compartilhado) um resumo confiável da medicação, que pode ser enviado a terceiros sem precisar digitar tudo manualmente. |
+| **Efeitos colaterais** | Nenhum. |
+
 
 
 ##  Diagrama de Sequencia
@@ -377,7 +523,19 @@ sequenceDiagram
 
 >  ## RF13
 
-<img width="684" height="654" alt="image" src="https://github.com/user-attachments/assets/8a8f9c12-3c09-4f85-b26e-efb2fc63fc20" />
+| Campo            | Descrição |
+|------------------|-----------|
+| **Função**       | Notificações: lembrar o usuário de tomar um medicamento no horário agendado e permitir ações rápidas diretamente pela notificação. |
+| **Descrição**    | O sistema deve emitir uma notificação local no horário programado de cada medicamento ativo, informando nome, dosagem e instrução. O disparo é feito pelo serviço interno de agendamento (NotificationService) e opera mesmo com o aplicativo em segundo plano. |
+| **Entradas**     | Dados do medicamento (nome, dose, horário agendado) e data/hora em que o lembrete deve ser disparado. |
+| **Origem**       | Sistema interno do app, com base nos registros da tabela MEDICAMENTO. O agendamento é executado automaticamente pelo serviço NotificationService. |
+| **Saída**        | Notificação exibida no dispositivo do usuário com título (“Hora do medicamento”), mensagem (“É hora de tomar Benegrip – 10 ml”). |
+| **Destino**      | Interface de notificação do sistema operacional (Android / iOS). O evento também pode gerar atualização no histórico de doses caso o usuário confirme a ação. |
+| **Ação**         | 1. O usuário cadastra ou edita um medicamento com data/hora.<br>2. O app agenda automaticamente o disparo da notificação local.<br>3. No horário definido, o sistema exibe a notificação. |
+| **Pré-condição** | Deve existir pelo menos um medicamento cadastrado e ativo com horário de notificações futuro. O app deve ter permissão de envio de notificações concedida pelo sistema. |
+| **Pós-condição** | A notificação é exibida no horário correto. |
+| **Efeitos colaterais** | Nenhum. |
+
 
 
 ##  Diagrama de Sequencia
