@@ -579,3 +579,93 @@ sequenceDiagram
     end
 
 ````
+
+>  ## RF14
+
+## RF – Backup de Dados
+
+| Campo              | Descrição                                                                 |
+|--------------------|---------------------------------------------------------------------------|
+| **Função**         | Realizar backup dos dados do usuário.                                     |
+| **Descrição**      | O sistema deverá permitir ao usuário exportar todos os seus dados em um arquivo `.bak`. |
+| **Entradas**       | Ação explícita do usuário ao selecionar a opção "Exportar Backup".        |
+| **Origem**         | Interação na tela de Configurações (opção de backup).                     |
+| **Saída**          | Arquivo `.bak` contendo os dados completos do usuário.                   |
+| **Destino**        | Sistema de arquivos do dispositivo (pasta escolhida pelo usuário).        |
+| **Ação**           | 1. O usuário seleciona a opção "Exportar Backup".<br>2. O sistema reúne dados do usuário, medicamentos, horários e configurações.<br>3. Converte tudo para formato JSON.<br>4. Gera um arquivo `.bak` e solicita ao usuário escolher onde salvar.<br>5. Exibe mensagem confirmando que o backup foi concluído com sucesso. |
+| **Pré-condição**   | O usuário deve ter dados cadastrados no aplicativo.                       |
+| **Pós-condição**   | O arquivo de backup é salvo no local escolhido pelo usuário.              |
+| **Efeitos colaterais** | Nenhum.                                                               |
+
+
+>  ## RF15
+
+## RF – Restauração de Dados (Importar Backup)
+
+| Campo              | Descrição                                                                 |
+|--------------------|---------------------------------------------------------------------------|
+| **Função**         | Restaurar dados do aplicativo a partir de um backup.                      |
+| **Descrição**      | O sistema deverá importar um arquivo `.bak` previamente salvo e reconstruir as informações do usuário. |
+| **Entradas**       | Arquivo `.bak` selecionado pelo usuário.                                 |
+| **Origem**         | Ação do usuário na opção "Restaurar Backup".                              |
+| **Saída**          | Dados restaurados no SQLite e nas configurações locais.                   |
+| **Destino**        | Banco local (SQLite) e SharedPreferences.                                 |
+| **Ação**           | 1. O usuário seleciona "Restaurar Backup".<br>2. Escolhe um arquivo `.bak` do dispositivo.<br>3. O sistema valida o formato e estrutura do arquivo.<br>4. Caso válido, sobrescreve os dados atuais pelo conteúdo do backup.<br>5. Atualiza medicamentos, horários, usuário e configurações.<br>6. Exibe mensagem de sucesso ou erro, conforme a validação. |
+| **Pré-condição**   | O usuário deve selecionar um arquivo de backup válido.                    |
+| **Pós-condição**   | Os dados do app passam a refletir fielmente o conteúdo do backup restaurado. |
+| **Efeitos colaterais** | Dados antigos podem ser sobrescritos permanentemente.                 |
+
+
+## Diagrama de Sequencia
+
+
+> ## RF16
+
+## RF – Reinicialização do Aplicativo
+
+| Campo              | Descrição                                                                 |
+|--------------------|---------------------------------------------------------------------------|
+| **Função**         | Apagar todos os dados do aplicativo e retornar ao estado inicial.         |
+| **Descrição**      | O sistema deverá permitir a exclusão completa dos dados do usuário, reiniciando o aplicativo como se fosse a primeira execução. |
+| **Entradas**       | Confirmação do usuário (PIN ou biometria).                               |
+| **Origem**         | Ação na tela de Configurações (opção “Reinicializar App”).               |
+| **Saída**          | Aplicativo limpo, sem dados anteriores.                                  |
+| **Destino**        | Banco SQLite e SharedPreferences (todos os dados apagados).              |
+| **Ação**           | 1. O usuário seleciona “Reinicializar App”.<br>2. O sistema solicita autenticação (PIN/biometria).<br>3. Após validação, o sistema apaga todos os dados locais.<br>4. Limpa também preferências como tema, notificações e onboarding.<br>5. Reinicia o app direcionando o usuário para o Onboarding inicial. |
+| **Pré-condição**   | Usuário deve confirmar a ação por segurança.                              |
+| **Pós-condição**   | O aplicativo volta ao estado original, sem dados ou configurações prévias. |
+| **Efeitos colaterais** | Perda total de dados caso o usuário não tenha feito backup prévio.   |
+
+
+## Diagrama de Sequencia
+
+> ## RF17
+
+## RF – Relatório de Consumo (Gráfico Tomados × Não Tomados)
+
+| Campo              | Descrição                                                                 |
+|--------------------|---------------------------------------------------------------------------|
+| **Função**         | Exibir um relatório visual sobre o histórico de tomadas de medicamentos.  |
+| **Descrição**      | O sistema deverá apresentar uma tela de relatório contendo um gráfico de pizza representando a proporção de doses tomadas e não tomadas. |
+| **Entradas**       | Dados registrados no histórico de tomadas.                                |
+| **Origem**         | Banco local (SQLite) com registros de horário e marcação de tomada.       |
+| **Saída**          | Gráfico de pizza e resumo estatístico.                                   |
+| **Destino**        | Interface da tela de Relatório.                                          |
+| **Ação**           | 1. O usuário acessa a tela “Relatório”.<br>2. O sistema consulta o banco e contabiliza doses tomadas e não tomadas.<br>3. Renderiza um gráfico de pizza (PieChart) com as proporções.<br>4. Exibe valores totais e percentuais abaixo do gráfico.<br>5. Atualiza automaticamente quando novas doses são registradas. |
+| **Pré-condição**   | Deve existir ao menos um registro de tomada ou não tomada.               |
+| **Pós-condição**   | O usuário visualiza seu nível de adesão ao tratamento.                   |
+| **Efeitos colaterais** | Nenhum.                                                               |
+
+
+## Diagrama de Sequencia
+
+
+
+
+
+
+
+
+
+
+
