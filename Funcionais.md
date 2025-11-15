@@ -623,6 +623,30 @@ sequenceDiagram
 | **Pós-condição**   | O arquivo de backup é salvo no local escolhido pelo usuário.              |
 | **Efeitos colaterais** | Nenhum.                                                               |
 
+## Diagrama de Sequencia
+
+````mermaid
+
+sequenceDiagram
+    participant U as Usuário
+    participant C as Configurações (UI)
+    participant E as EstadoConfigurações
+    participant DB as SQLite/SharedPreferences
+    participant F as FilePicker/Sistema de Arquivos
+
+    Note over U,C: Usuário acessa a área de Configurações.
+    U->>C: Toca em "Fazer backup Local"
+    C->>E: onPressed() do botão
+    E->>DB: Consultar dados do usuário e medicamentos
+    DB-->>E: Retorna dados completos
+    E->>E: Serializar dados em JSON
+    E->>F: Solicita diretório/arquivo para salvar
+    F-->>E: Caminho selecionado
+    E->>F: Salvar arquivo .bak
+    F-->>E: Confirmação de gravação
+    E-->>U: Exibe mensagem "Backup exportado com sucesso"
+
+````
 
 >  ## RF15
 
@@ -643,6 +667,37 @@ sequenceDiagram
 
 
 ## Diagrama de Sequencia
+
+`````mermaid
+
+sequenceDiagram
+    participant U as Usuario
+    participant UI as ConfiguracoesUI
+    participant FP as FilePicker
+    participant DB as DatabaseHelper
+    participant SH as Shared
+    participant FS as Arquivo
+
+    U->>UI: Toca em "Restaurar Backup"
+    UI->>FP: pickFiles() com extensao .bak
+    FP-->>UI: Retorna caminho do arquivo
+    
+    UI->>FS: Ler conteudo do arquivo
+    FS-->>UI: Conteudo JSON bruto
+
+    UI->>DB: importarBackup(json)
+    
+    Note over DB: Valida JSON,<br/>estrutura, versao e campos obrigatorios
+    DB->>SH: getInstance()
+    SH-->>DB: prefs atual
+    
+    DB->>DB: Sobrescrever tabelas:<br/>usuarios, medicamentos,<br/>horarios, historico
+    DB-->>UI: Confirma restauracao
+
+    UI->>U: Exibe "Backup restaurado com sucesso"
+
+
+`````
 
 
 > ## RF16
@@ -665,6 +720,36 @@ sequenceDiagram
 
 ## Diagrama de Sequencia
 
+````mermaid
+
+sequenceDiagram
+    participant U as Usuario
+    participant UI as ConfiguracoesUI
+    participant D as Dialog
+    participant DB as DatabaseHelper
+    participant SH as Shared
+    participant NAV as Navigator
+
+    U->>UI: Toca em "Reinicializar aplicativo"
+    UI->>D: showDialog(confirmacao)
+    D-->>UI: Usuario confirma (true)
+
+    UI->>DB: resetDatabase()
+    DB-->>UI: Banco de dados limpo
+
+    UI->>SH: SharedPreferences.getInstance()
+    SH-->>UI: prefs
+    UI->>SH: prefs.clear()
+    SH-->>UI: prefs limpos
+
+    UI->>U: Mostra Snackbar "Aplicativo reiniciado"
+    UI->>NAV: pushNamedAndRemoveUntil('/', false)
+    NAV-->>U: Exibe tela de Onboarding
+
+
+````
+
+
 > ## RF17
 
 ## RF – Relatório de Consumo (Gráfico Tomados × Não Tomados)
@@ -685,13 +770,44 @@ sequenceDiagram
 
 ## Diagrama de Sequencia
 
+````mermaid
 
+sequenceDiagram
+    participant U as Usuario
+    participant UI as RelatorioUI
+    participant ST as EstadoRelatorio
+    participant DB as DatabaseHelper
+    participant SQ as SQLite
 
+    Note over U,UI: Tela de Relatórios é aberta
+    UI->>ST: initState()
 
+    ST->>DB: getUsuarios()
+    DB-->>ST: Lista de usuarios
 
+    ST->>ST: Seleciona usuario padrao
+    ST->>ST: _carregarRelatorio()
 
+    Note over ST: Primeiro passo:<br/>marcarPendentesComoNaoTomados()
+    ST->>DB: marcarPendentesComoNaoTomados()
+    DB->>SQ: UPDATE pendentes
+    SQ-->>DB: OK
+    DB-->>ST: OK
 
+    ST->>DB: rawQuery(filtroUsuario + filtroPeriodo)
+    DB->>SQ: SELECT doses confirmadas + medicamentos
+    SQ-->>DB: Retorna registros
+    DB-->>ST: Retorna dados
 
+    ST->>ST: Contar TOMADOS e NAO TOMADOS
+    ST->>UI: Atualiza estado (_totalTomado, _totalNaoTomado)
 
+    UI-->>U: Renderiza gráfico PieChart
 
+    alt lista vazia
+        UI-->>U: Exibe "Nenhum registro encontrado"
+    else lista possui dados
+        UI-->>U: Lista cards com status, medicamento e data
+    end
 
+````
