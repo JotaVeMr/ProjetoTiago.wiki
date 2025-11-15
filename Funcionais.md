@@ -1,5 +1,7 @@
 > ## RF01
 
+## RF – Exibir Agenda
+
 | Campo            | Descrição |
 |------------------|-----------|
 | **Função**       | Exibir agenda diária de medicamentos |
@@ -47,6 +49,8 @@ sequenceDiagram
 
 > ## RF02
 
+## RF – Selecionar Data no Calendário
+
 | Campo            | Descrição |
 |------------------|-----------|
 | **Função**       | Selecionar data no calendário |
@@ -85,6 +89,8 @@ sequenceDiagram
 ***
 
 > ## RF03
+
+## RF – Adicionar Novo Medicamento
 
 | Campo            | Descrição |
 |------------------|-----------|
@@ -142,6 +148,8 @@ sequenceDiagram
 
 > ## RF04 
 
+## RF – Confirmar Dose
+
 | Campo            | Descrição |
 |------------------|-----------|
 | **Função**       | Confirmar dose tomada |
@@ -186,6 +194,8 @@ sequenceDiagram
 
 >  ## RF05
 
+## RF – Editar Medicamento
+
 | Campo            | Descrição |
 |------------------|-----------|
 | **Função**       | Editar medicamento existente |
@@ -221,6 +231,8 @@ sequenceDiagram
 
 `````
 >  ## RF06
+
+## RF – Cadastro de Perfil
 
 | Campo            | Descrição |
 |------------------|-----------|
@@ -262,6 +274,8 @@ sequenceDiagram
 
 >  ## RF07
 
+## RF – Alterar Entre Perfil
+
 | Campo            | Descrição |
 |------------------|-----------|
 | **Função**       | Alternar entre perfis cadastrados |
@@ -297,6 +311,8 @@ sequenceDiagram
 ````
 
 >  ## RF08
+
+## RF – Edição De Perfil
 
 | Campo            | Descrição |
 |------------------|-----------|
@@ -336,6 +352,8 @@ sequenceDiagram
 ````
 
 >  ## RF09
+
+## RF – Autenticação Dispositivos
 
 | Campo            | Descrição |
 |------------------|-----------|
@@ -384,6 +402,8 @@ sequenceDiagram
 `````
 
 >  ## RF10
+
+## RF – Orientações Iniciais
 
 | Campo            | Descrição |
 |------------------|-----------|
@@ -435,6 +455,8 @@ sequenceDiagram
 
 >  ## RF11
 
+## RF – Usuário Escolher Temas
+
 | Campo            | Descrição |
 |------------------|-----------|
 | **Função**       | Selecionar e aplicar o tema visual do aplicativo (Claro, Escuro ou Seguir Sistema). |
@@ -473,6 +495,8 @@ sequenceDiagram
 ````
 
 >  ## RF12
+
+## RF – Resumo-Copiar e Compartilhar Medicamentos
 
 | Campo            | Descrição |
 |------------------|-----------|
@@ -522,6 +546,8 @@ sequenceDiagram
 ````
 
 >  ## RF13
+
+## RF – Notificações
 
 | Campo            | Descrição |
 |------------------|-----------|
@@ -582,7 +608,7 @@ sequenceDiagram
 
 >  ## RF14
 
-## RF – Backup de Dados
+## RF – Backup
 
 | Campo              | Descrição                                                                 |
 |--------------------|---------------------------------------------------------------------------|
@@ -600,7 +626,7 @@ sequenceDiagram
 
 >  ## RF15
 
-## RF – Restauração de Dados (Importar Backup)
+## RF – Restauração de Dados
 
 | Campo              | Descrição                                                                 |
 |--------------------|---------------------------------------------------------------------------|
