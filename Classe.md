@@ -8,7 +8,9 @@
 
 classDiagram
 
-%% ================== CLASSES DE DOMÍNIO ==================
+%% ============================
+%%        CLASSES DE DOMÍNIO
+%% ============================
 
 class Usuario {
   +id: int?
@@ -18,6 +20,7 @@ class Usuario {
   +pin: String?
   +getNomeCompleto(): String
 }
+%% Representa o usuário principal do aplicativo, contendo dados pessoais e segurança (PIN).
 
 class Medicamento {
   +id: int?
@@ -34,6 +37,7 @@ class Medicamento {
   +scheduledTimeOfDay(): TimeOfDay
   +pertenceAoDia(dia: DateTime): bool
 }
+%% Representa um medicamento cadastrado, suas informações e status das doses.
 
 class Historico {
   +id: int?
@@ -42,6 +46,7 @@ class Historico {
   +adicionarEvento(): void
   +obterEventos(): List~DoseConfirmada~
 }
+%% Registra o histórico de doses tomadas, não tomadas ou pendentes.
 
 class DoseConfirmada {
   +id: int?
@@ -50,14 +55,46 @@ class DoseConfirmada {
   +horarioConfirmacao: DateTime
   +status: StatusDose
 }
+%% Cada registro de dose efetivamente armazenado.
 
-%% ================== SERVIÇOS DO APLICATIVO ==================
+
+%% ============================
+%%     NOVAS FUNCIONALIDADES
+%% ============================
+
+class BackupService {
+  +exportarBackup(): String
+}
+%% Exporta os dados completos do app em arquivo JSON/.bak.
+
+class RestauracaoService {
+  +importarBackup(path: String): bool
+}
+%% Lê um arquivo de backup e restaura os dados no banco local.
+
+class ReinicializacaoService {
+  +resetarAplicativo(): bool
+}
+%% Remove todos os dados do app e volta ao estado inicial (onboarding).
+
+class RelatorioService {
+  +gerarEstatisticas(usuarioId: int): Map
+  +calcularTomados(): int
+  +calcularNaoTomados(): int
+}
+%% Processa informações e cálculos para o relatório e gráfico.
+
+
+%% ============================
+%%         SERVIÇOS DO APP
+%% ============================
 
 class OnboardingService {
   +primeiraVez: bool
   +exibirBoasVindas(): void
   +verificarCadastroInicial(): bool
 }
+%% Controla a primeira execução do aplicativo.
 
 class TemaService {
   +temaAtual: Tema
@@ -65,12 +102,14 @@ class TemaService {
   +salvarPreferencia(): void
   +carregarPreferencia(): Tema
 }
+%% Controla o tema (claro/escuro).
 
 class CompartilhamentoService {
   +gerarResumoMedicamentos(u: Usuario, meds: List~Medicamento~): String
   +copiarParaClipboard(texto: String): void
   +compartilhar(texto: String): void
 }
+%% Gera textos e resumos para compartilhamento.
 
 class NotificationService {
   +init(): Future~bool~
@@ -79,14 +118,19 @@ class NotificationService {
   +cancelAllNotifications(): void
   +showInstantNotification(title: String, body: String): void
 }
+%% Agendamento e envio de notificações.
 
 class PerfilService {
   +perfilAtivo: Usuario?
   +selecionarPerfil(u: Usuario): void
   +removerPerfilAutenticado(u: Usuario): bool
 }
+%% Manipula o perfil ativo do usuário.
 
-%% ================== ENTIDADES COMPLEMENTARES ==================
+
+%% ============================
+%%   ENTIDADES COMPLEMENTARES
+%% ============================
 
 class NotificacaoAgendada {
   +id: int?
@@ -94,8 +138,12 @@ class NotificacaoAgendada {
   +horarioDisparo: DateTime
   +status: StatusEnvioNotificacao
 }
+%% Notificações programadas vinculadas a um medicamento.
 
-%% ================== ENUMERAÇÕES ==================
+
+%% ============================
+%%       ENUMERAÇÕES
+%% ============================
 
 class StatusDose {
   <<enumeration>>
@@ -118,7 +166,10 @@ class StatusEnvioNotificacao {
   CANCELADA
 }
 
-%% ================== RELACIONAMENTOS ==================
+
+%% ============================
+%%      RELACIONAMENTOS
+%% ============================
 
 Usuario "1" o-- "0..*" Medicamento : possui
 Usuario "1" o-- "0..1" Historico : tem
@@ -126,11 +177,20 @@ Medicamento "1" --> "0..*" DoseConfirmada : gera
 Historico "1" --> "0..*" DoseConfirmada : armazena
 Medicamento "1" --> "0..*" NotificacaoAgendada : agenda
 
-OnboardingService ..> Usuario : inicializa
-TemaService ..> Usuario : aplica preferências
-PerfilService ..> Usuario : gerencia
-CompartilhamentoService ..> Medicamento : gera resumo
-NotificationService ..> Medicamento : envia lembrete
+BackupService ..> Usuario : exporta dados
+RestauracaoService ..> Usuario : restaura dados
+ReinicializacaoService ..> Usuario : remove tudo
+RelatorioService ..> DoseConfirmada : processa dados
+
+TemaService ..> Usuario
+OnboardingService ..> Usuario
+PerfilService ..> Usuario
+NotificationService ..> Medicamento
+CompartilhamentoService ..> Medicamento
+
+
+
+
 ````
 
 ***
