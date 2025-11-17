@@ -199,155 +199,223 @@ CompartilhamentoService ..> Medicamento
 
 ---
 
-## Classe: USUARIO
+##  Classe: USUARIO  
+> **Representa o usuário do aplicativo**, contendo suas informações pessoais e credenciais básicas.
+
 | Atributo / Método            | Tipo     | Descrição |
 |-------------------------------|----------|-----------|
 | id                            | int      | Identificador único do usuário. |
 | nome                          | string   | Nome do usuário. |
 | sobrenome                     | string   | Sobrenome do usuário. |
 | sexo                          | enum     | Sexo do usuário (`masculino`, `feminino`, `outro`). |
-| pin                           | string   | PIN usado apenas para autenticação ao excluir perfil. |
+| pin                           | string   | PIN usado para autenticação em ações sensíveis. |
 | nomeCompleto()                | string   | Retorna o nome completo do usuário. |
-| autenticarParaExclusao(pin)   | bool     | Verifica o PIN para permitir exclusão do perfil. |
+| autenticarParaExclusao(pin)   | bool     | Verifica o PIN antes de excluir um perfil. |
 
 ---
 
-## Classe: MEDICAMENTO
+##  Classe: MEDICAMENTO  
+> **Representa um medicamento cadastrado** pelo usuário, com informações de prescrição, horários e status.
+
 | Atributo / Método              | Tipo       | Descrição |
 |--------------------------------|------------|-----------|
 | id                             | int        | Identificador único do medicamento. |
-| usuarioId                      | int        | Identificador do usuário associado. |
+| usuarioId                      | int        | ID do usuário dono do medicamento. |
 | nome                           | string     | Nome do medicamento. |
-| tipo                           | string     | Tipo de medicamento (ex.: comprimido, xarope). |
-| dose                           | string     | Dose prescrita (ex.: 10ml, 1cp). |
-| dataHoraAgendamento            | datetime   | Data e hora agendadas para a dose. |
+| tipo                           | string     | Tipo (comprimido, xarope etc.). |
+| dose                           | string     | Dose prescrita (ex.: 1cp, 10ml). |
+| dataHoraAgendamento            | datetime   | Horário agendado da dose. |
 | dataInicio                     | date       | Data de início do tratamento. |
 | dataFim                        | date       | Data de fim do tratamento. |
-| isTaken                        | bool       | Indica se a dose foi tomada. |
-| isIgnored                      | bool       | Indica se a dose foi ignorada. |
-| isPendente                     | bool       | Indica se a dose está pendente. |
-| getScheduledDateTime()         | DateTime   | Retorna a data/hora agendada da dose. |
-| getScheduledTimeOfDay()        | TimeOfDay  | Retorna apenas a hora agendada da dose. |
-| marcarTomado()                 | void       | Marca o medicamento como tomado. |
-| marcarEsquecido()              | void       | Marca o medicamento como esquecido. |
-| marcarPendenteAutomaticoAgora()| void       | Atualiza automaticamente para pendente. |
+| isTaken                        | bool       | Dose foi tomada. |
+| isIgnored                      | bool       | Dose foi ignorada. |
+| isPendente                     | bool       | Dose ainda está pendente. |
+| getScheduledDateTime()         | DateTime   | Retorna o DateTime completo. |
+| getScheduledTimeOfDay()        | TimeOfDay  | Retorna apenas o horário. |
+| marcarTomado()                 | void       | Marca dose como tomada. |
+| marcarEsquecido()              | void       | Marca dose como esquecida. |
+| marcarPendenteAutomaticoAgora()| void       | Marca automaticamente como pendente. |
 
 ---
 
-## Classe: HISTORICO
+##  Classe: HISTORICO  
+> **Armazena o histórico completo de doses confirmadas**, associadas por usuário.
+
 | Atributo / Método    | Tipo       | Descrição |
 |-----------------------|------------|-----------|
-| id                    | int        | Identificador único do histórico. |
-| usuarioId             | int        | Usuário ao qual o histórico pertence. |
-| criadoEm              | datetime   | Data e hora da criação do histórico. |
-| adicionarEvento(dose) | void       | Adiciona uma dose confirmada ao histórico. |
-| obterEventos()        | list       | Retorna as doses confirmadas associadas. |
+| id                    | int        | Identificador do histórico. |
+| usuarioId             | int        | ID do usuário dono do histórico. |
+| criadoEm              | datetime   | Data de criação do histórico. |
+| adicionarEvento(dose) | void       | Adiciona uma dose ao histórico. |
+| obterEventos()        | list       | Retorna a lista de doses confirmadas. |
 
 ---
 
-## Classe: DOSE_CONFIRMADA
+##  Classe: DOSE_CONFIRMADA  
+> **Representa cada registro de dose tomada, pendente ou perdida.**
+
 | Atributo / Método    | Tipo       | Descrição |
 |-----------------------|------------|-----------|
-| id                    | int        | Identificador único da confirmação de dose. |
-| medicamentoId         | int        | Medicamento ao qual a dose está vinculada. |
-| historicoId           | int        | Histórico ao qual a confirmação pertence. |
-| horarioConfirmacao    | datetime   | Data/hora da confirmação ou reagendamento. |
-| status                | enum       | Status da dose (`Tomado`, `Esquecido`, `Pendente`). |
+| id                    | int        | Identificador da dose registrada. |
+| medicamentoId         | int        | ID do medicamento relacionado. |
+| historicoId           | int        | ID do histórico correspondente. |
+| horarioConfirmacao    | datetime   | Data/hora de confirmação. |
+| status                | enum       | TOMADO, ESQUECIDO ou PENDENTE. |
 
 ---
 
-## Classe: PERFILSERVICE
+##  Classe: PERFILSERVICE  
+> **Gerencia o perfil ativo**, autenticação por PIN e troca de perfis.
+
 | Atributo / Método             | Tipo     | Descrição |
 |--------------------------------|----------|-----------|
-| perfilAtivo                    | Usuario  | Perfil de usuário atualmente ativo no sistema. |
-| selecionarPerfil(u)            | void     | Define um usuário como perfil ativo. |
-| trocarPerfil(u)                | void     | Troca para outro perfil de usuário. |
-| removerPerfilComPin(u, pin)    | bool     | Remove o perfil se o PIN informado for válido. |
+| perfilAtivo                    | Usuario  | Perfil atualmente selecionado. |
+| selecionarPerfil(u)            | void     | Define o perfil ativo. |
+| trocarPerfil(u)                | void     | Alterna entre perfis. |
+| removerPerfilComPin(u, pin)    | bool     | Remove o perfil após validar PIN. |
 
 ---
 
-## Enum: SEXO
-| Valor       | Descrição |
-|-------------|-----------|
-| masculino   | Usuário do sexo masculino. |
-| feminino    | Usuário do sexo feminino. |
-| outro       | Usuário que não se identifica como masculino ou feminino. |
+##  Classificação: SEXO (Enum)
 
----
-
-## Enum: STATUSDOSE
 | Valor     | Descrição |
 |-----------|-----------|
-| Tomado    | Dose foi confirmada como tomada. |
-| Esquecido | Dose foi marcada como esquecida. |
-| Pendente  | Dose ainda está pendente. |
+| masculino | Usuário do sexo masculino. |
+| feminino  | Usuário do sexo feminino. |
+| outro     | Outro / não informado. |
 
-## Classe: ONBOARDING
+---
+
+##  Classificação: STATUSDOSE (Enum)
+
+| Valor     | Descrição |
+|-----------|-----------|
+| Tomado    | Dose confirmada como tomada. |
+| Esquecido | Dose esquecida. |
+| Pendente  | Dose ainda não tomada. |
+
+---
+
+##  Classe: ONBOARDINGSERVICE  
+> Controla a **primeira execução**, exibe telas introdutórias e garante que o usuário tenha um perfil configurado.
+
 | Atributo / Método        | Tipo  | Descrição |
 |--------------------------|-------|-----------|
-| PrimeiroAcesso           | bool  | Indica se é a primeira vez que o aplicativo está sendo aberto. |
-| PerfilCadastrado         | bool  | Indica se já existe pelo menos um perfil de usuário cadastrado. |
-| exibirBoasVindas()       | void  | Exibe mensagens/telas de introdução e instruções de uso no primeiro acesso. |
-| exigirCadastroPerfil()   | void  | Obriga o usuário a cadastrar um perfil antes de continuar usando o app. |
+| primeiraVez              | bool  | Indica primeira execução. |
+| exibirBoasVindas()       | void  | Mostra tela de boas-vindas. |
+| verificarCadastroInicial()| bool | Verifica se existe perfil cadastrado. |
 
 ---
 
-## Classe: Tema
-| Atributo / Método        | Tipo           | Descrição |
-|--------------------------|----------------|-----------|
-| temaAtual                | Tema           | Tema visual atual aplicado no app. |
-| aplicarTema(modo)        | void           | Aplica o tema escolhido (claro, escuro ou seguir sistema). |
-| salvarPreferencia(modo)  | void           | Salva a preferência de tema para uso futuro. |
-| carregarPreferencia()    | Tema           | Retorna a preferência de tema salva anteriormente. |
+##  Classe: TemaService  
+> **Gerencia tema claro/escuro**, salvando e carregando preferências.
+
+| Atributo / Método        | Tipo    | Descrição |
+|--------------------------|---------|-----------|
+| temaAtual                | Tema    | Tema atual aplicado. |
+| alternarTema()           | void    | Troca o tema ativo. |
+| salvarPreferencia()      | void    | Persiste o tema escolhido. |
+| carregarPreferencia()    | Tema    | Carrega o tema salvo. |
 
 ---
 
-## Enum: Tema
+##  Enum: Tema
+
 | Valor    | Descrição |
 |----------|-----------|
-| CLARO    | Força o aplicativo a usar o modo claro. |
-| ESCURO   | Força o aplicativo a usar o modo escuro. |
-| SISTEMA  | Faz o aplicativo seguir automaticamente o tema definido no sistema operacional do dispositivo. |
+| CLARO    | Tema claro. |
+| ESCURO   | Tema escuro. |
+| SISTEMA  | Segue o tema do sistema. |
 
 ---
 
-## Classe: COMPARTILHAMENTOSERVICE
-| Atributo / Método                                                 | Tipo    | Descrição |
-|-------------------------------------------------------------------|---------|-----------|
-| gerarResumoMedicamentos(u, meds, dia, inicio, fim)                | string  | Gera um texto formatado com os dados do paciente e dos medicamentos (nome, dose, horário, período de tratamento). |
-| copiarParaAreaDeTransferencia(texto)                              | void    | Copia o texto gerado para a área de transferência do dispositivo. |
-| compartilharViaApps(texto)                                        | void    | Abre o compartilhamento nativo (WhatsApp, e-mail, SMS etc.) com o texto pronto. |
+##  Classe: CompartilhamentoService  
+> **Gera relatórios em texto**, copia para área de transferência e compartilha com outros apps.
+
+| Atributo / Método                                 | Tipo   | Descrição |
+|---------------------------------------------------|--------|-----------|
+| gerarResumoMedicamentos()                          | string | Gera resumo textual. |
+| copiarParaClipboard(texto)                         | void   | Copia para área de transferência. |
+| compartilhar(texto)                                | void   | Compartilha via apps. |
 
 ---
 
-## Classe: NOTIFICACAOSERVICE
-| Atributo / Método                             | Tipo  | Descrição |
-|-----------------------------------------------|-------|-----------|
-| agendarLembrete(med, quando)                  | void  | Agenda uma notificação para lembrar o usuário de tomar um medicamento em uma data e hora específicas. |
-| reagendarDepoisEdicao(med)                    | void  | Atualiza o agendamento da notificação após o usuário alterar o horário do medicamento. |
-| cancelarLembrete(medicamentoId)               | void  | Cancela notificações pendentes ligadas a um determinado medicamento. |
-| dispararNotificacaoAgora(med)                 | void  | Dispara imediatamente uma notificação (por exemplo, para teste). |
-| registrarAcaoUsuario(medicamentoId, acao)     | void  | Registra a ação escolhida pelo usuário diretamente na notificação (Tomar agora, Adiar, Marcar como esquecido) e atualiza o status da dose. |
+##  Classe: NotificationService  
+> **Gerencia lembretes**, reagendamentos e ações realizadas pelo usuário na notificação.
+
+| Atributo / Método               | Tipo  | Descrição |
+|---------------------------------|-------|-----------|
+| init()                          | bool  | Inicializa canal de notificação. |
+| scheduleNotification()          | void  | Agenda notificação. |
+| cancelNotification()            | void  | Cancela lembrete específico. |
+| cancelAllNotifications()        | void  | Cancela todas. |
+| showInstantNotification()       | void  | Notificação imediata. |
 
 ---
 
-## Classe: NOTIFICACAOAGENDADA
+##  Classe: NotificacaoAgendada  
+> **Representa lembretes criados para medicamentos**.
+
 | Atributo / Método     | Tipo                     | Descrição |
 |-----------------------|--------------------------|-----------|
-| id                    | int                      | Identificador único da notificação agendada. |
-| medicamentoId         | int                      | Identificador do medicamento ao qual essa notificação está associada. |
-| horarioDisparo        | datetime                 | Data e hora em que a notificação deve ser exibida. |
-| statusEnvio           | StatusEnvioNotificacao   | Situação atual do lembrete (agendado, disparado ou cancelado). |
-| acaoPadrao            | AcaoDefaultNotificacao   | Ação principal sugerida ao usuário quando a notificação toca (por exemplo: Tomar agora). |
+| id                    | int                      | ID único. |
+| medicamentoId         | int                      | Medicamento vinculado. |
+| horarioDisparo        | datetime                 | Horário do lembrete. |
+| statusEnvio           | StatusEnvioNotificacao   | Estado atual do lembrete. |
 
 ---
 
-## Enum: STATUSENVIONOTIFICACAO
+##  Enum: StatusEnvioNotificacao
+
 | Valor      | Descrição |
 |------------|-----------|
-| AGENDADA   | A notificação foi criada e está programada para disparar no horário definido. |
-| DISPARADA  | A notificação já foi exibida para o usuário. |
-| CANCELADA  | A notificação foi cancelada e não será exibida. |
+| AGENDADA   | Lembrete programado. |
+| DISPARADA  | Já exibido. |
+| CANCELADA  | Cancelado. |
+
+
+
+##  Classe: BackupService  
+> **Responsável por exportar os dados do aplicativo** em formato  `.bak`.
+
+| Atributo / Método       | Tipo   | Descrição |
+|--------------------------|--------|-----------|
+| exportarBackup()         | string | Gera o arquivo `.bak` contendo usuários, medicamentos e histórico. |
+| coletarDados()           | map    | Monta o objeto JSON para exportação. |
+
+---
+
+##  Classe: RestauracaoService  
+> **Importa um arquivo de backup**, valida conteúdo e restaura dados no banco.
+
+| Atributo / Método         | Tipo | Descrição |
+|----------------------------|------|-----------|
+| importarBackup(caminho)    | bool | Lê arquivo, valida JSON e restaura dados. |
+| validarEstrutura(json)     | bool | Verifica se o arquivo possui formato válido. |
+
+---
+
+##  Classe: ReinicializacaoService  
+> **Responsável por apagar todos os dados**, limpar SharedPreferences e retornar ao onboarding.
+
+| Atributo / Método   | Tipo | Descrição |
+|----------------------|------|-----------|
+| resetDatabase()      | void | Apaga tabelas e dados do usuário. |
+| limparPreferencias() | void | Zera SharedPreferences. |
+| reiniciarAplicativo()| void | Redireciona para onboarding. |
+
+---
+
+##  Classe: RelatorioService  
+> **Gera relatórios estatísticos**, utilizados na tela de Relatórios + gráficos de pizza.
+
+| Atributo / Método              | Tipo  | Descrição |
+|--------------------------------|--------|-----------|
+| gerarRelatorio(usuarioId)      | list   | Retorna lista de doses confirmadas no período. |
+| contarTomados()                | int    | Conta doses Tomadas. |
+| contarNaoTomados()             | int    | Conta doses Não Tomadas. |
+| carregarUsuarios()             | list   | Retorna todos os perfis cadastrados. |
+
 
 ---
 
