@@ -163,8 +163,7 @@ erDiagram
 ---
 
 ##  Tabela: NOTIFICACAO
-**Descrição:**  
-Tabela responsável por armazenar os lembretes agendados para disparo via NotificationService.
+> **Papel da tabela:**   Tabela responsável por armazenar os lembretes agendados para disparo via NotificationService.
 
 | Campo           | Tipo     | Chave | Descrição |
 |-----------------|----------|-------|-----------|
@@ -176,8 +175,7 @@ Tabela responsável por armazenar os lembretes agendados para disparo via Notifi
 ---
 
 ##  Tabela: CONFIG_APP
-**Descrição:**  
-Armazena preferências gerais do aplicativo (não pertencem a nenhum usuário específico).
+> **Papel da tabela:** Armazena preferências gerais do aplicativo (não pertencem a nenhum usuário específico).
 
 | Campo             | Tipo     | Chave | Descrição |
 |-------------------|----------|-------|-----------|
