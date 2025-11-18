@@ -215,7 +215,7 @@ CompartilhamentoService ..> Medicamento
 ---
 
 ##  Classe: MEDICAMENTO  
-> **Representa um medicamento cadastrado** pelo usuário, com informações de prescrição, horários e status.
+> **Representa um medicamento cadastrado** pelo usuário, horários e status.
 
 | Atributo / Método              | Tipo       | Descrição |
 |--------------------------------|------------|-----------|
