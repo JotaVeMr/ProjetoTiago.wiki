@@ -1,24 +1,80 @@
 > ## RNF01
 
-<img width="591" height="416" alt="image" src="https://github.com/user-attachments/assets/093265bf-e3b9-4b1b-8f57-dea9d09484bd" />
+## RNF01 -> Desempenho
+
+| Campo                     | Valor                                                                                           |
+|---------------------------|-------------------------------------------------------------------------------------------------|
+| **Identificador**         | RNF01                                                                                           |
+| **Nome**                  | Tempo de resposta da interface do Aplicativo                                                    |
+| **Categoria**             | Desempenho                                                                                      |
+| **Data de Criação**       | 13/08/2025                                                                                      |
+| **Autor**                 | grupo                                                                                           |
+| **Data da Última Alteração** | 28/08/2025                                                                                  |
+| **Autor da Última Alteração** | grupo                                                                                       |
+| **Versão**                | 1                                                                                               |
+| **Prioridade**            | Essencial                                                                                       |
+| **Descrição**             | O sistema deve garantir uma experiência fluida e responsiva, com a lista de medicamentos sendo exibida de forma instantânea na maioria das interações do usuário. |
+
 
 ***
 
 > ## RNF02
 
-<img width="592" height="346" alt="image" src="https://github.com/user-attachments/assets/b47e5762-3e9e-4830-abb4-a17b6c4dcfac" />
+## RNF02 -> Portabilidade                                                         
+
+| Campo                     | Valor                                                                 |
+|---------------------------|-----------------------------------------------------------------------|
+| **Identificador**         | RNF02                                                                 |
+| **Nome**                  | Compatibilidade de plataforma                                         |
+| **Categoria**             | Portabilidade                                                         |
+| **Data de Criação**       | 13/08/2025                                                            |
+| **Autor**                 | grupo                                                                 |
+| **Data da Última Alteração** | 25/08/2025                                                        |
+| **Autor da Última Alteração** | grupo                                                           |
+| **Versão**                | 1                                                                     |
+| **Prioridade**            | Essencial                                                             |
+| **Descrição**             | O sistema deve ser compatível com dispositivos Android e iOS, permitindo instalação e funcionamento adequado nos dois ambientes. |
+
 
 ***
 
 > ## RNF03
 
-<img width="592" height="391" alt="image" src="https://github.com/user-attachments/assets/e4ee2046-0b3d-4e4d-9581-3787fbe3e1e9" />
+## RNF03 -> Segurança de Dados
+
+| CAMPO                       | VALOR |
+|-----------------------------|--------|
+| **Identificador**           | RNF03 |
+| **Nome**                    | Segurança de Dados |
+| **Categoria**               | Segurança |
+| **Data de Criação**         | 13/08/2025 |
+| **Autor**                   | grupo |
+| **Data da Última Alteração** | 23/09/2025 |
+| **Autor da Última Alteração** | grupo |
+| **Versão**                  | 1 |
+| **Prioridade**              | Essencial |
+|**Descrição**                | O aplicativo deve armazenar os dados de forma segura, respeitando as normas da LGPD para proteger informações pessoais de saúde. Além disso, operações críticas como exclusão de perfis exigem autenticação via PIN definido pelo usuário, garantindo maior segurança no gerenciamento das informações.
+
+
 
 ***
 
 > ## RNF04
 
-<img width="590" height="436" alt="image" src="https://github.com/user-attachments/assets/4feb943e-ca90-4e41-be3e-c8e18db4a231" />
+## RNF04 -> Usabilidade
+
+| Campo                    | Valor                                                                 |
+|-------------------------|-------------------------------------------------------------------------|
+| **Identificador**       | RNF04                                                                   |
+| **Nome**                | Interface intuitiva                                                     |
+| **Categoria**           | Usabilidade                                                             |
+| **Data de Criação**     | 13/08/2025                                                               |
+| **Autor**               | grupo                                                                   |
+| **Data da Última Alteração** | 25/08/2025                                                       |
+| **Autor da Última Alteração** | grupo                                                           |
+| **Versão**              | 1                                                                       |
+| **Prioridade**          | Essencial                                                               |
+| **Descrição**           | O aplicativo deve oferecer uma navegação clara e objetiva, permitindo que qualquer usuário consiga cadastrar e acompanhar seus medicamentos sem dificuldades. O gerenciamento de perfis  incluindo cadastro, troca, remoção e autenticação via PIN  também deve ser realizado de forma prática, mantendo a coerência e a facilidade de uso em toda a aplicação. |
 
 ***
 
@@ -26,6 +82,20 @@
 
 > ## RNF05
 
-<img width="589" height="317" alt="image" src="https://github.com/user-attachments/assets/f7a3fe54-ab39-4d28-bd5c-448f3f2a8126" />
+## RNF05 -> Disponibilidade                                                         
+
+| Campo                      | Valor                                                                 |
+|---------------------------|------------------------------------------------------------------------|
+| **Identificador**         | RNF06                                                                  |
+| **Nome**                  | Funcionamento offline                                                   |
+| **Categoria**             | Disponibilidade                                                         |
+| **Data de Criação**       | 13/08/2025                                                              |
+| **Autor**                 | grupo                                                                   |
+| **Data da Última Alteração** | 27/08/2025                                                          |
+| **Autor da Última Alteração** | grupo                                                             |
+| **Versão**                | 1                                                                       |
+| **Prioridade**            | Essencial                                                               |
+| **Descrição**             | O aplicativo deve funcionar mesmo sem acesso à internet, garantindo que os medicamentos e seus horários cadastrados possam ser consultados e que as notificações sejam disparadas normalmente. |
+
 
 ***
