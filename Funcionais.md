@@ -762,7 +762,7 @@ sequenceDiagram
 | **Origem**         | Banco local (SQLite) com registros de horário e marcação de tomada.       |
 | **Saída**          | Gráfico de pizza e resumo estatístico.                                   |
 | **Destino**        | Interface da tela de Relatório.                                          |
-| **Ação**           | 1. O usuário acessa a tela “Relatório”.<br>2. O sistema consulta o banco e contabiliza doses tomadas e não tomadas.<br>3. Renderiza um gráfico de pizza (PieChart) com as proporções.<br>4. Exibe valores totais e percentuais abaixo do gráfico.<br>5. Atualiza automaticamente quando novas doses são registradas. |
+| **Ação**           | 1. O usuário acessa a tela “Relatório”.<br>2. O sistema consulta o banco e contabiliza doses tomadas e não tomadas.<br>3. Renderiza um gráfico de pizza (PieChart) com as proporções.<br>4. Exibe valores totais abaixo do gráfico.<br>5. Atualiza automaticamente quando novas doses são registradas. |
 | **Pré-condição**   | Deve existir ao menos um registro de tomada ou não tomada.               |
 | **Pós-condição**   | O usuário visualiza seu nível de adesão ao tratamento.                   |
 | **Efeitos colaterais** | Nenhum.                                                               |
