@@ -610,18 +610,19 @@ sequenceDiagram
 
 ## RF – Backup
 
-| Campo              | Descrição                                                                 |
-|--------------------|---------------------------------------------------------------------------|
-| **Função**         | Realizar backup dos dados do usuário.                                     |
-| **Descrição**      | O sistema deverá permitir ao usuário exportar todos os seus dados em um arquivo `.bak`. |
-| **Entradas**       | Ação explícita do usuário ao selecionar a opção "Exportar Backup".        |
-| **Origem**         | Interação na tela de Configurações (opção de backup).                     |
-| **Saída**          | Arquivo `.bak` contendo os dados completos do usuário.                   |
-| **Destino**        | Sistema de arquivos do dispositivo (pasta escolhida pelo usuário).        |
-| **Ação**           | 1. O usuário seleciona a opção "Exportar Backup".<br>2. O sistema reúne dados do usuário, medicamentos, horários e configurações.<br>3. Converte tudo para formato JSON.<br>4. Gera um arquivo `.bak` e solicita ao usuário escolher onde salvar.<br>5. Exibe mensagem confirmando que o backup foi concluído com sucesso. |
-| **Pré-condição**   | O usuário deve ter dados cadastrados no aplicativo.                       |
-| **Pós-condição**   | O arquivo de backup é salvo no local escolhido pelo usuário.              |
-| **Efeitos colaterais** | Nenhum.                                                               |
+| Campo                  | Descrição                                                                                                                                                    |
+|------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Função**             | Realizar a exportação completa dos dados do usuário.                                                                                                         |
+| **Descrição**          | O sistema deve permitir que o usuário gere um arquivo `.bak` contendo todas as informações cadastradas (usuários, medicamentos, doses, tratamentos e prefs). |
+| **Entradas**           | Ação direta do usuário ao selecionar a opção **"Fazer Backup Local"** no menu de Configurações.                                                              |
+| **Origem**             | Tela de **Configurações** → seção *Backup e Restauração*.                                                                                                    |
+| **Saída**              | Arquivo `.bak` gerado contendo os dados estruturados do aplicativo.                                                                                          |
+| **Destino**            | Sistema de arquivos do dispositivo, no diretório escolhido pelo usuário durante o processo de exportação.                                                    |
+| **Ação**               | 1. Usuário clica em **"Fazer Backup Local"**.<br>2. O sistema coleta dados das tabelas: usuários, medicamentos, tratamentos e doses confirmadas.<br>3. Obtém também todas as preferências salvas via SharedPreferences.<br>4. Consolida tudo em um único objeto JSON.<br>5. Gera o arquivo `.bak` e solicita ao usuário que selecione o diretório de destino.<br>6. Exibe uma confirmação visual informando o sucesso da operação. |
+| **Pré-condição**       | O usuário deve possuir ao menos um perfil ou medicamento cadastrado para que os dados sejam exportados.                                                      |
+| **Pós-condição**       | O arquivo de backup passa a estar disponível no local escolhido pelo usuário.                                                                                |
+| **Efeitos colaterais** | Nenhum.                                                                                   |
+
 
 ## Diagrama de Sequencia
 
@@ -652,18 +653,18 @@ sequenceDiagram
 
 ## RF – Restauração de Dados
 
-| Campo              | Descrição                                                                 |
-|--------------------|---------------------------------------------------------------------------|
-| **Função**         | Restaurar dados do aplicativo a partir de um backup.                      |
-| **Descrição**      | O sistema deverá importar um arquivo `.bak` previamente salvo e reconstruir as informações do usuário. |
-| **Entradas**       | Arquivo `.bak` selecionado pelo usuário.                                 |
-| **Origem**         | Ação do usuário na opção "Restaurar Backup".                              |
-| **Saída**          | Dados restaurados no SQLite e nas configurações locais.                   |
-| **Destino**        | Banco local (SQLite) e SharedPreferences.                                 |
-| **Ação**           | 1. O usuário seleciona "Restaurar Backup".<br>2. Escolhe um arquivo `.bak` do dispositivo.<br>3. O sistema valida o formato e estrutura do arquivo.<br>4. Caso válido, sobrescreve os dados atuais pelo conteúdo do backup.<br>5. Atualiza medicamentos, horários, usuário e configurações.<br>6. Exibe mensagem de sucesso ou erro, conforme a validação. |
-| **Pré-condição**   | O usuário deve selecionar um arquivo de backup válido.                    |
-| **Pós-condição**   | Os dados do app passam a refletir fielmente o conteúdo do backup restaurado. |
-| **Efeitos colaterais** | Dados antigos podem ser sobrescritos permanentemente.                 |
+| Campo                | Descrição                                                                                                     |
+|----------------------|-----------------------------------------------------------------------------------------------------------------|
+| **Função**           | Restaurar todos os dados internos do aplicativo a partir de um arquivo de backup.                              |
+| **Descrição**        | O sistema deverá permitir que o usuário selecione um arquivo `.bak` válido e importe seu conteúdo, substituindo completamente os dados atuais por aqueles presentes no backup. |
+| **Entradas**         | Arquivo `.bak` previamente salvo, selecionado pelo usuário via FilePicker.                                      |
+| **Origem**           | Ação disparada pelo usuário na *Interface de Configurações*, ao clicar em **"Restaurar Backup"**.                |
+| **Saída**            | Banco de dados SQLite e SharedPreferences atualizados conforme as informações contidas no arquivo restaurado.   |
+| **Destino**          | Armazenamento interno do aplicativo  tabelas SQLite e preferências locais (SharedPreferences).                |
+| **Ação**             | 1. O usuário acessa *Configurações* e seleciona **"Restaurar Backup"**. <br>2. O sistema abre o seletor de arquivos. <br>3. O usuário escolhe um arquivo `.bak`. <br>4. O sistema lê e valida a estrutura do JSON. <br>5. Caso válido, apaga todos os dados atuais do banco. <br>6. Insere os dados extraídos do backup nas tabelas correspondentes. <br>7. Restaura também as preferências do usuário. <br>8. Exibe mensagem de sucesso ou erro. |
+| **Pré-condição**     | O arquivo fornecido deve ser válido, íntegro e compatível com a versão atual do banco.                          |
+| **Pós-condição**     | O aplicativo passa a refletir exatamente o estado registrado no backup restaurado.                             |
+| **Efeitos colaterais** | Substituição irreversível dos dados existentes — informações antigas serão perdidas permanentemente.          |
 
 
 ## Diagrama de Sequencia
@@ -704,18 +705,20 @@ sequenceDiagram
 
 ## RF – Reinicialização do Aplicativo
 
+
 | Campo              | Descrição                                                                 |
 |--------------------|---------------------------------------------------------------------------|
-| **Função**         | Apagar todos os dados do aplicativo e retornar ao estado inicial.         |
-| **Descrição**      | O sistema deverá permitir a exclusão completa dos dados do usuário, reiniciando o aplicativo como se fosse a primeira execução. |
-| **Entradas**       | Confirmação do usuário (PIN ou biometria).                               |
-| **Origem**         | Ação na tela de Configurações (opção “Reinicializar App”).               |
-| **Saída**          | Aplicativo limpo, sem dados anteriores.                                  |
-| **Destino**        | Banco SQLite e SharedPreferences (todos os dados apagados).              |
-| **Ação**           | 1. O usuário seleciona “Reinicializar App”.<br>2. O sistema solicita autenticação (PIN/biometria).<br>3. Após validação, o sistema apaga todos os dados locais.<br>4. Limpa também preferências como tema, notificações e onboarding.<br>5. Reinicia o app direcionando o usuário para o Onboarding inicial. |
-| **Pré-condição**   | Usuário deve confirmar a ação por segurança.                              |
-| **Pós-condição**   | O aplicativo volta ao estado original, sem dados ou configurações prévias. |
-| **Efeitos colaterais** | Perda total de dados caso o usuário não tenha feito backup prévio.   |
+| **Função**         | Apagar completamente todos os dados do aplicativo e retornar ao estado inicial. |
+| **Descrição**      | O sistema deverá permitir a limpeza total dos dados do usuário, medicamentos, histórico e preferências, reiniciando o app como se estivesse sendo aberto pela primeira vez. |
+| **Entradas**       | Confirmação explícita do usuário por meio de um popup modal solicitando a autorização para reiniciar o aplicativo. |
+| **Origem**         | Ação iniciada pelo usuário na tela **Configurações → Gerenciamento → Reinicializar Aplicativo**. |
+| **Saída**          | Aplicativo completamente reiniciado, sem qualquer dado anterior. |
+| **Destino**        | Banco local SQLite e SharedPreferences, ambos totalmente limpos. |
+| **Ação**           | 1. O usuário clicaem “Reinicializar Aplicativo”.<br>2. O sistema exibe um popup solicitando confirmação explícita.<br>3. Caso confirmado, apaga todas as tabelas do SQLite (usuários, medicamentos, tratamentos, doses confirmadas).<br>4. Limpa também todas as preferências do SharedPreferences (tema, onboarding, configurações).<br>5. Reinicia a navegação, redirecionando o usuário à tela inicial ou fluxo de onboarding.<br>6. Exibe mensagem informando que o processo foi concluído com sucesso. |
+| **Pré-condição**   | Usuário deve confirmar conscientemente a ação (segurança). |
+| **Pós-condição**   | O aplicativo retorna ao estado original, sem qualquer dado persistido. |
+| **Efeitos colaterais** | **Perda total de dados.** Caso o usuário não tenha feito backup, não poderá recuperar informações apagadas. |
+
 
 
 ## Diagrama de Sequencia
@@ -756,16 +759,16 @@ sequenceDiagram
 
 | Campo              | Descrição                                                                 |
 |--------------------|---------------------------------------------------------------------------|
-| **Função**         | Exibir um relatório visual sobre o histórico de tomadas de medicamentos.  |
-| **Descrição**      | O sistema deverá apresentar uma tela de relatório contendo um gráfico de pizza representando a proporção de doses tomadas e não tomadas. |
-| **Entradas**       | Dados registrados no histórico de tomadas.                                |
-| **Origem**         | Banco local (SQLite) com registros de horário e marcação de tomada.       |
-| **Saída**          | Gráfico de pizza e resumo estatístico.                                   |
-| **Destino**        | Interface da tela de Relatório.                                          |
-| **Ação**           | 1. O usuário acessa a tela “Relatório”.<br>2. O sistema consulta o banco e contabiliza doses tomadas e não tomadas.<br>3. Renderiza um gráfico de pizza (PieChart) com as proporções.<br>4. Exibe valores totais abaixo do gráfico.<br>5. Atualiza automaticamente quando novas doses são registradas. |
-| **Pré-condição**   | Deve existir ao menos um registro de tomada ou não tomada.               |
-| **Pós-condição**   | O usuário visualiza seu nível de adesão ao tratamento.                   |
-| **Efeitos colaterais** | Nenhum.                                                               |
+| **Função**         | Exibir um relatório detalhado e visual sobre o histórico de doses tomadas pelo usuário. |
+| **Descrição**      | O sistema deverá processar os registros de doses e apresentar ao usuário um gráfico de pizza, acompanhado de valores numéricos, representando a proporção entre doses tomadas e não tomadas em determinado período. |
+| **Entradas**       | Dados extraídos da tabela `dose_confirmada`, filtrados por usuário e período. |
+| **Origem**         | Banco de dados local (SQLite), especificamente a tabela de doses confirmadas e medicamentos associados. |
+| **Saída**          | Gráfico de pizza, estatísticas de total de doses, listagem detalhada das doses e seus status. |
+| **Destino**        | Interface dedicada à tela **Relatório**, exibida ao usuário. |
+| **Ação**           | 1. O usuário navega até a opção “Relatório”.<br>2. O sistema carrega os usuários disponíveis e aplica o filtro selecionado (7 dias, 30 dias ou todos).<br>3. Atualiza automaticamente registros pendentes para “não tomado” conforme lógica interna.<br>4. Consulta o banco e contabiliza o total de doses tomadas e não tomadas.<br>5. Gera um gráfico de pizza via `fl_chart` exibindo as proporções.<br>6. Apresenta resumo numérico e lista detalhada de doses logo abaixo.<br>7. Atualiza a interface sempre que o usuário mudar filtros ou perfis. |
+| **Pré-condição**   | Deve existir ao menos um registro na tabela `dose_confirmada`. |
+| **Pós-condição**   | O usuário visualiza de forma clara seu nível de adesão ao tratamento ao longo do período selecionado. |
+| **Efeitos colaterais** | Nenhum. |
 
 
 ## Diagrama de Sequencia
