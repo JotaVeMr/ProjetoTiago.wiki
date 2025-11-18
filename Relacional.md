@@ -98,7 +98,7 @@ erDiagram
 
 ## Tabela: USUARIOS
 
-> **Papel da tabela:** Armazena os perfis cadastrados no aplicativo, representando cada pessoa que utiliza o PharmSync (nome, sexo e PIN para proteção de ações sensíveis).
+> **Papel da tabela:** Armazena os perfis cadastrados no aplicativo, representando cada pessoa que utiliza o PharmSync (nome, sexo e PIN (para exclusão de perfil).
 
 | Coluna  | Tipo    | Restrição / Regra                  | Descrição                                                                 |
 |---------|---------|-------------------------------------|---------------------------------------------------------------------------|
@@ -121,11 +121,11 @@ erDiagram
 | id                 | INTEGER | PK, AUTOINCREMENT, NOT NULL                      | Identificador único do medicamento.                                                       |
 | usuarioId          | INTEGER | FK → `usuarios(id)`, ON DELETE CASCADE           | Identificador do usuário ao qual o medicamento está associado.                            |
 | nome               | TEXT    | NOT NULL                                         | Nome do medicamento (ex.: "Dipirona", "Ibuprofeno").                                     |
-| tipo               | TEXT    | NULLABLE                                         | Tipo do medicamento (ex.: comprimido, cápsula, xarope).                                   |
-| dose               | TEXT    | NULLABLE                                         | Dose prescrita (ex.: "10 ml", "1 cp").                                                   |
-| dataHoraAgendamento| TEXT    | NULLABLE, formato ISO 8601                       | Data e hora agendadas para a dose (`yyyy-MM-ddTHH:mm:ss`).                                |
-| dataInicio         | TEXT    | NULLABLE, formato `yyyy-MM-dd`                   | Data de início do tratamento.                                                             |
-| dataFim            | TEXT    | NULLABLE, formato `yyyy-MM-dd`                   | Data de fim do tratamento.                                                                |
+| tipo               | TEXT    | NULL                                         | Tipo do medicamento (ex.: comprimido, cápsula, xarope).                                   |
+| dose               | TEXT    | NULL                                         | Dose prescrita (ex.: "10 ml", "1 cp").                                                   |
+| dataHoraAgendamento| TEXT    | NULL, formato ISO 8601                       | Data e hora agendadas para a dose (`yyyy-MM-ddTHH:mm:ss`).                                |
+| dataInicio         | TEXT    | NULL, formato `yyyy-MM-dd`                   | Data de início do tratamento.                                                             |
+| dataFim            | TEXT    | NULL, formato `yyyy-MM-dd`                   | Data de fim do tratamento.                                                                |
 | isTaken            | INTEGER | DEFAULT 0 (0 = false, 1 = true)                  | Indica se a dose foi tomada.                                                             |
 | isIgnored          | INTEGER | DEFAULT 0 (0 = false, 1 = true)                  | Indica se a dose foi ignorada.                                                           |
 | isPendente         | INTEGER | DEFAULT 0 (0 = false, 1 = true)                  | Indica se a dose está pendente (passou do horário e não foi tomada nem ignorada).        |
@@ -141,10 +141,8 @@ erDiagram
 |---------------|---------|--------------------------------------------------|----------------------------------------------------------------------|
 | id            | INTEGER | PK, AUTOINCREMENT, NOT NULL                      | Identificador único do tratamento.                                   |
 | medicamentoId | INTEGER | FK → `medicamentos(id)`, ON DELETE CASCADE       | Medicamento ao qual este tratamento está vinculado.                  |
-| inicio        | TEXT    | NULLABLE, formato `yyyy-MM-dd`                   | Data de início prevista para o tratamento.                           |
-| fim           | TEXT    | NULLABLE, formato `yyyy-MM-dd`                   | Data de término prevista para o tratamento.                          |
-| repeticao     | TEXT    | NULLABLE                                         | Padrão de repetição (ex.: "1x ao dia", "a cada 8h", "personalizado"). |
-
+| inicio        | TEXT    | NULL, formato `yyyy-MM-dd`                   | Data de início prevista para o tratamento.                           |
+| fim           | TEXT    | NULL, formato `yyyy-MM-dd`                   | Data de término prevista para o tratamento.                          |
 
 
 ---
@@ -159,7 +157,7 @@ erDiagram
 | medicamentoId     | INTEGER | FK → `medicamentos(id)`, ON DELETE CASCADE       | Medicamento ao qual a confirmação está vinculada.                                                  |
 | usuarioId         | INTEGER | FK → `usuarios(id)`, ON DELETE CASCADE           | Usuário responsável pela confirmação da dose.                                                      |
 | horarioConfirmacao| TEXT    | NOT NULL, formato ISO 8601                       | Data e hora em que a dose foi confirmada ou registrada (`yyyy-MM-ddTHH:mm:ss`).                    |
-| status            | TEXT    | NOT NULL                                         | Status da dose (ex.: `TOMADO`, `NÃO TOMADO`, `PENDENTE`).                                          |
+| status            | TEXT    | NOT NULL                                         | Status da dose (ex.: `TOMADO`, `ESQUECIDO`, `PENDENTE`).                                          |
 
 
 ---
@@ -177,7 +175,7 @@ Tabela responsável por armazenar os lembretes agendados para disparo via Notifi
 
 ---
 
-## 🟦 Tabela: CONFIG_APP
+##  Tabela: CONFIG_APP
 **Descrição:**  
 Armazena preferências gerais do aplicativo (não pertencem a nenhum usuário específico).
 
@@ -200,8 +198,6 @@ Armazena preferências gerais do aplicativo (não pertencem a nenhum usuário es
 | `tema`                    | String      | Tema selecionado pelo usuário (`CLARO`, `ESCURO` ou seguir sistema).     |
 | `onboarding_concluido`    | bool        | Indica se o usuário já passou pelo fluxo inicial de onboarding.          |
 | `perfil_ativo_id`         | int         | Id do usuário atualmente selecionado no app.                              |
-| outras chaves             | variado     | Demais preferências e flags de uso do aplicativo.                         |
-
 
 
 ---
