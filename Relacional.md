@@ -126,9 +126,9 @@ erDiagram
 | dataHoraAgendamento| TEXT    | NULL, formato ISO 8601                       | Data e hora agendadas para a dose (`yyyy-MM-ddTHH:mm:ss`).                                |
 | dataInicio         | TEXT    | NULL, formato `yyyy-MM-dd`                   | Data de início do tratamento.                                                             |
 | dataFim            | TEXT    | NULL, formato `yyyy-MM-dd`                   | Data de fim do tratamento.                                                                |
-| isTaken            | INTEGER | DEFAULT 0 (0 = false, 1 = true)                  | Indica se a dose foi tomada.                                                             |
-| isIgnored          | INTEGER | DEFAULT 0 (0 = false, 1 = true)                  | Indica se a dose foi ignorada.                                                           |
-| isPendente         | INTEGER | DEFAULT 0 (0 = false, 1 = true)                  | Indica se a dose está pendente (passou do horário e não foi tomada nem ignorada).        |
+| isTaken            | INTEGER | DEFAULT 0                   | Indica se a dose foi tomada.                                                             |
+| isIgnored          | INTEGER | DEFAULT 0                   | Indica se a dose foi ignorada.                                                           |
+| isPendente         | INTEGER | DEFAULT 0                   | Indica se a dose está pendente (passou do horário e não foi tomada nem ignorada).        |
 
 
 ---
