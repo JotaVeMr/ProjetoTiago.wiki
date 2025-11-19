@@ -65,7 +65,7 @@ class DoseConfirmada {
 class BackupService {
   +exportarBackup(): String
 }
-%% Exporta os dados completos do app em arquivo JSON/.bak.
+%% Exporta os dados completos do app em arquivo JSON.
 
 class RestauracaoService {
   +importarBackup(path: String): bool
@@ -376,11 +376,11 @@ CompartilhamentoService ..> Medicamento
 
 
 ##  Classe: BackupService  
-> **Responsável por exportar os dados do aplicativo** em formato  `.bak`.
+> **Responsável por exportar os dados do aplicativo** em formato  `.json`.
 
 | Atributo / Método       | Tipo   | Descrição |
 |--------------------------|--------|-----------|
-| exportarBackup()         | string | Gera o arquivo `.bak` contendo usuários, medicamentos e histórico. |
+| exportarBackup()         | string | Gera o arquivo `.json` contendo usuários, medicamentos e histórico. |
 | coletarDados()           | map    | Monta o objeto JSON para exportação. |
 
 ---
