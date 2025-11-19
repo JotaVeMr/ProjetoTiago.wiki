@@ -156,7 +156,6 @@ class Tema {
   <<enumeration>>
   CLARO
   ESCURO
-  SISTEMA
 }
 
 class StatusEnvioNotificacao {
@@ -325,7 +324,7 @@ CompartilhamentoService ..> Medicamento
 |----------|-----------|
 | CLARO    | Tema claro. |
 | ESCURO   | Tema escuro. |
-| SISTEMA  | Segue o tema do sistema. |
+
 
 ---
 
