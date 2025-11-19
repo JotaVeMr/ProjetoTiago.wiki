@@ -613,12 +613,12 @@ sequenceDiagram
 | Campo                  | Descrição                                                                                                                                                    |
 |------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Função**             | Realizar a exportação completa dos dados do usuário.                                                                                                         |
-| **Descrição**          | O sistema deve permitir que o usuário gere um arquivo `.bak` contendo todas as informações cadastradas (usuários, medicamentos, doses, tratamentos e prefs). |
+| **Descrição**          | O sistema deve permitir que o usuário gere um arquivo `.json` contendo todas as informações cadastradas (usuários, medicamentos, doses, tratamentos e prefs). |
 | **Entradas**           | Ação direta do usuário ao selecionar a opção **"Fazer Backup Local"** no menu de Configurações.                                                              |
 | **Origem**             | Tela de **Configurações** → seção *Backup e Restauração*.                                                                                                    |
-| **Saída**              | Arquivo `.bak` gerado contendo os dados estruturados do aplicativo.                                                                                          |
+| **Saída**              | Arquivo `.json` gerado contendo os dados estruturados do aplicativo.                                                                                          |
 | **Destino**            | Sistema de arquivos do dispositivo, no diretório escolhido pelo usuário durante o processo de exportação.                                                    |
-| **Ação**               | 1. Usuário clica em **"Fazer Backup Local"**.<br>2. O sistema coleta dados das tabelas: usuários, medicamentos, tratamentos e doses confirmadas.<br>3. Obtém também todas as preferências salvas via SharedPreferences.<br>4. Consolida tudo em um único objeto JSON.<br>5. Gera o arquivo `.bak` e solicita ao usuário que selecione o diretório de destino.<br>6. Exibe uma confirmação visual informando o sucesso da operação. |
+| **Ação**               | 1. Usuário clica em **"Fazer Backup Local"**.<br>2. O sistema coleta dados das tabelas: usuários, medicamentos, tratamentos e doses confirmadas.<br>3. Obtém também todas as preferências salvas via SharedPreferences.<br>4. Consolida tudo em um único objeto JSON.<br>5. Gera o arquivo `.json` e solicita ao usuário que selecione o diretório de destino.<br>6. Exibe uma confirmação visual informando o sucesso da operação. |
 | **Pré-condição**       | O usuário deve possuir ao menos um perfil ou medicamento cadastrado para que os dados sejam exportados.                                                      |
 | **Pós-condição**       | O arquivo de backup passa a estar disponível no local escolhido pelo usuário.                                                                                |
 | **Efeitos colaterais** | Nenhum.                                                                                   |
@@ -643,7 +643,7 @@ sequenceDiagram
     E->>E: Serializar dados em JSON
     E->>F: Solicita diretório/arquivo para salvar
     F-->>E: Caminho selecionado
-    E->>F: Salvar arquivo .bak
+    E->>F: Salvar arquivo .json
     F-->>E: Confirmação de gravação
     E-->>U: Exibe mensagem "Backup exportado com sucesso"
 
@@ -656,12 +656,12 @@ sequenceDiagram
 | Campo                | Descrição                                                                                                     |
 |----------------------|-----------------------------------------------------------------------------------------------------------------|
 | **Função**           | Restaurar todos os dados internos do aplicativo a partir de um arquivo de backup.                              |
-| **Descrição**        | O sistema deverá permitir que o usuário selecione um arquivo `.bak` válido e importe seu conteúdo, substituindo completamente os dados atuais por aqueles presentes no backup. |
-| **Entradas**         | Arquivo `.bak` previamente salvo, selecionado pelo usuário via FilePicker.                                      |
+| **Descrição**        | O sistema deverá permitir que o usuário selecione um arquivo `.json` válido e importe seu conteúdo, substituindo completamente os dados atuais por aqueles presentes no backup. |
+| **Entradas**         | Arquivo `.json` previamente salvo, selecionado pelo usuário via FilePicker.                                      |
 | **Origem**           | Ação disparada pelo usuário na *Interface de Configurações*, ao clicar em **"Restaurar Backup"**.                |
 | **Saída**            | Banco de dados SQLite e SharedPreferences atualizados conforme as informações contidas no arquivo restaurado.   |
 | **Destino**          | Armazenamento interno do aplicativo  tabelas SQLite e preferências locais (SharedPreferences).                |
-| **Ação**             | 1. O usuário acessa *Configurações* e seleciona **"Restaurar Backup"**. <br>2. O sistema abre o seletor de arquivos. <br>3. O usuário escolhe um arquivo `.bak`. <br>4. O sistema lê e valida a estrutura do JSON. <br>5. Caso válido, apaga todos os dados atuais do banco. <br>6. Insere os dados extraídos do backup nas tabelas correspondentes. <br>7. Restaura também as preferências do usuário. <br>8. Exibe mensagem de sucesso ou erro. |
+| **Ação**             | 1. O usuário acessa *Configurações* e seleciona **"Restaurar Backup"**. <br>2. O sistema abre o seletor de arquivos. <br>3. O usuário escolhe um arquivo `.json`. <br>4. O sistema lê e valida a estrutura do JSON. <br>5. Caso válido, apaga todos os dados atuais do banco. <br>6. Insere os dados extraídos do backup nas tabelas correspondentes. <br>7. Restaura também as preferências do usuário. <br>8. Exibe mensagem de sucesso ou erro. |
 | **Pré-condição**     | O arquivo fornecido deve ser válido, íntegro e compatível com a versão atual do banco.                          |
 | **Pós-condição**     | O aplicativo passa a refletir exatamente o estado registrado no backup restaurado.                             |
 | **Efeitos colaterais** | Substituição irreversível dos dados existentes — informações antigas serão perdidas permanentemente.          |
@@ -680,7 +680,7 @@ sequenceDiagram
     participant FS as Arquivo
 
     U->>UI: Toca em "Restaurar Backup"
-    UI->>FP: pickFiles() com extensao .bak
+    UI->>FP: pickFiles() com extensao .json
     FP-->>UI: Retorna caminho do arquivo
     
     UI->>FS: Ler conteudo do arquivo
