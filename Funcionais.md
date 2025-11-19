@@ -157,7 +157,7 @@ sequenceDiagram
 | **Entradas**     | Confirmação do usuário. |
 | **Origem**       | Interação no card do medicamento (botão ou checkbox “Tomado”). |
 | **Saída**        | Registro de dose tomada. |
-| **Destino**      | Banco local (SharedPreferences/SQLite) e histórico do medicamento. |
+| **Destino**      | Banco local (SQLite) e histórico do medicamento. |
 | **Ação**         | 1. O usuário toca no botão “Tomado” em um card de medicamento.<br>2. O sistema valida se a dose ainda está pendente.<br>3. Registra no armazenamento local a data e hora exata da confirmação.<br>4. Atualiza visualmente o card do medicamento, exibindo o status “Tomada”.<br>5. Caso a dose já tenha sido confirmada anteriormente, o sistema exibe a mensagem “Dose já registrada como tomada”. |
 | **Pré-condição** | A dose deve estar cadastrada e pendente. |
 | **Pós-condição** | A dose passa ao estado “Tomada” e o histórico é atualizado. |
