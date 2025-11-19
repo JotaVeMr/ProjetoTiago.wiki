@@ -193,7 +193,7 @@ erDiagram
 
 | Chave (exemplos)          | Tipo        | Descrição                                                                 |
 |---------------------------|-------------|---------------------------------------------------------------------------|
-| `tema`                    | String      | Tema selecionado pelo usuário (`CLARO`, `ESCURO` ou seguir sistema).     |
+| `tema`                    | String      | Tema selecionado pelo usuário (`CLARO`, `ESCURO`).     |
 | `onboarding_concluido`    | bool        | Indica se o usuário já passou pelo fluxo inicial de onboarding.          |
 | `perfil_ativo_id`         | int         | Id do usuário atualmente selecionado no app.                              |
 
