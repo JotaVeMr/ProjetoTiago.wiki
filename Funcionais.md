@@ -714,7 +714,7 @@ sequenceDiagram
 | **Origem**         | Ação iniciada pelo usuário na tela **Configurações → Gerenciamento → Reinicializar Aplicativo**. |
 | **Saída**          | Aplicativo completamente reiniciado, sem qualquer dado anterior. |
 | **Destino**        | Banco local SQLite e SharedPreferences, ambos totalmente limpos. |
-| **Ação**           | 1. O usuário clicaem “Reinicializar Aplicativo”.<br>2. O sistema exibe um popup solicitando confirmação explícita.<br>3. Caso confirmado, apaga todas as tabelas do SQLite (usuários, medicamentos, tratamentos, doses confirmadas).<br>4. Limpa também todas as preferências do SharedPreferences (tema, onboarding, configurações).<br>5. Reinicia a navegação, redirecionando o usuário à tela inicial ou fluxo de onboarding.<br>6. Exibe mensagem informando que o processo foi concluído com sucesso. |
+| **Ação**           | 1. O usuário clicaem “Reinicializar Aplicativo”.<br>2. O sistema exibe um popup solicitando confirmação explícita.<br>3. Caso confirmado, apaga todas as tabelas do SQLite (usuários, medicamentos, tratamentos, doses confirmadas).<br>4. Limpa também todas as preferências do SharedPreferences (tema, onboarding, configurações).<br>5. Reinicia a navegação, redirecionando o usuário à tela inicial ou fluxo de onboarding(caso o usuário saia do App).<br>6. Exibe mensagem informando que o processo foi concluído com sucesso. |
 | **Pré-condição**   | Usuário deve confirmar conscientemente a ação (segurança). |
 | **Pós-condição**   | O aplicativo retorna ao estado original, sem qualquer dado persistido. |
 | **Efeitos colaterais** | **Perda total de dados.** Caso o usuário não tenha feito backup, não poderá recuperar informações apagadas. |
