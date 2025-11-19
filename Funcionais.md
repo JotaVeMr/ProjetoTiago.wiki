@@ -99,7 +99,7 @@ sequenceDiagram
 | **Entradas**     | Nome, quantidade/dosagem, data e horário do medicamento. |
 | **Origem**       | Formulário de cadastro acionado pelo botão “Adicionar Medicamento”. |
 | **Saída**        | Dados do novo medicamento registrados. |
-| **Destino**      | Banco de dados local (SQLite/SharedPreferences). |
+| **Destino**      | Banco de dados local (SQLite). |
 | **Ação**         | 1. O usuário toca no botão “Adicionar Medicamento”.<br>2. O aplicativo abre a tela de formulário (AdicionarMedicamentoPage).<br>3. O usuário insere as informações obrigatórias (nome, dose, data e horário).<br>4. Ao confirmar o cadastro, o sistema valida os campos.<br>5. Em caso de sucesso, cria um objeto Medicamento e o salva em armazenamento local.<br>6. Atualiza a lista de lembretes exibida na HomePage e agenda a notificação para o horário configurado.<br>7. Exibe uma mensagem de confirmação “Medicamento salvo com sucesso!”. |
 | **Pré-condição** | O usuário deve acionar o botão “Adicionar medicamento”. |
 | **Pós-condição** | O medicamento fica registrado e disponível na agenda. |
