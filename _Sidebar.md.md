@@ -8,6 +8,6 @@
  > * Requisitos [[Funcionais]]
 > *  [[Tecnologias]]
 > *  [[Declaração]] Projeto
-> *  [[Manual]] Aplicativo
+> *  [Manual ](https://github.com/JotaVeMr/ProjetoTiago/wiki/Manual-Aplicativo) Do Aplicativo
 
 
