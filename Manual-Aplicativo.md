@@ -7,7 +7,8 @@ Este manual foi criado para ajudar você a usar o aplicativo de forma simples, e
 
 ## 1. Tela de Boas-Vindas e Onboarding
 
-![Tela de onboarding](https://drive.google.com/file/d/1hCu5ARoywFDmKkC8ZvFu3G5ptiLPFFaw/view?usp=sharing)
+[![Onboarding](https://raw.githubusercontent.com/JotaVeMr/ProjetoTiago/main/imagens/Onboarding.png)](https://drive.google.com/file/d/1hCu5ARoywFDmKkC8ZvFu3G5ptiLPFFaw/view?usp=sharing)
+
 
 ### Para que serve?
 
