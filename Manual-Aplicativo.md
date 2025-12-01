@@ -1,11 +1,14 @@
 # Manual do Usuário – Aplicativo PharmSync
 
-Bem-vindo ao **PharmSync** 👋  
+Bem-vindo ao **PharmSync**   
 Este manual foi criado para ajudar você a usar o aplicativo de forma simples, explicando cada tela, os principais botões e alguns erros comuns que podem acontecer.
 
 ---
 
 ## 1. Tela de Boas-Vindas e Onboarding
+
+
+>  Clique na imagem abaixo para assistir ao vídeo explicativo:
 
 <a href="https://drive.google.com/file/d/1hCu5ARoywFDmKkC8ZvFu3G5ptiLPFFaw/view?usp=sharing" target="_blank">
   <img src="https://raw.githubusercontent.com/JotaVeMr/ProjetoTiago/main/imagens/Onboarding.png" width="300"/>
@@ -33,6 +36,8 @@ Este manual foi criado para ajudar você a usar o aplicativo de forma simples, e
 ---
 
 ## 2. Tela de Cadastro de Perfil
+
+>  Clique na imagem abaixo para assistir ao vídeo explicativo:
 
 <a href="https://drive.google.com/file/d/18D2msxs2245fxrMoXYtssap5sh5cnrZv/view?usp=sharing"> <img src="https://raw.githubusercontent.com/JotaVeMr/ProjetoTiago/main/imagens/Configurar.png" width="300"/> </a>
 
@@ -68,6 +73,8 @@ Este manual foi criado para ajudar você a usar o aplicativo de forma simples, e
 ---
 
 ## 3. Tela Inicial (Home) – Calendário e Lista de Medicamentos
+
+>  Clique na imagem abaixo para assistir ao vídeo explicativo:
 
 <a href="https://drive.google.com/file/d/1k1I-9j2hbzIejq15vYXsUz38CBAVYnDD/view?usp=sharing"> <img src="https://raw.githubusercontent.com/JotaVeMr/ProjetoTiago/main/imagens/HomePage.png" width="300"/> </a>
 
@@ -110,6 +117,8 @@ Este manual foi criado para ajudar você a usar o aplicativo de forma simples, e
 ---
 
 ## 4. Tela “Adicionar Medicamento”
+
+>  Clique na imagem abaixo para assistir ao vídeo explicativo:
 
 <a href="https://drive.google.com/file/d/1o-sv_M9SmXpb219dkUdKrdCHhlPdiTkd/view?usp=sharing"> <img src="https://raw.githubusercontent.com/JotaVeMr/ProjetoTiago/main/imagens/Tratamento.png" width="300"/> </a>
 
@@ -158,6 +167,8 @@ Este manual foi criado para ajudar você a usar o aplicativo de forma simples, e
 
 ## 5. Tela de Relatórios
 
+>  Clique na imagem abaixo para assistir ao vídeo explicativo:
+
 <a href="https://drive.google.com/file/d/1b9fUhJeSNWyZSNtpBeMnGR5ewY9sZkZP/view?usp=sharing"> <img src="https://raw.githubusercontent.com/JotaVeMr/ProjetoTiago/main/imagens/Tema.png" width="300"/> </a>
 
 ### Para que serve?
@@ -191,6 +202,8 @@ Este manual foi criado para ajudar você a usar o aplicativo de forma simples, e
 ---
 
 ## 6. Tela de Configurações
+
+>  Clique na imagem abaixo para assistir ao vídeo explicativo:
 
 <a href="https://drive.google.com/file/d/1b9fUhJeSNWyZSNtpBeMnGR5ewY9sZkZP/view?usp=sharing"> <img src="https://raw.githubusercontent.com/JotaVeMr/ProjetoTiago/main/imagens/Tema.png" width="300"/> </a>
 
@@ -230,7 +243,7 @@ Este manual foi criado para ajudar você a usar o aplicativo de forma simples, e
 
 ## 7. Backup e Restauração
 
-
+>  Clique na imagem abaixo para assistir ao vídeo explicativo:
 
 <a href="https://drive.google.com/file/d/1JhPHahb1HTXFBDaITr_1FVJM8XSulifj/view?usp=sharing"> <img src="https://raw.githubusercontent.com/JotaVeMr/ProjetoTiago/main/imagens/BackupRestaurar.png" width="300"/> </a>
 
