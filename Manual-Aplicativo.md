@@ -226,7 +226,7 @@ Este manual foi criado para ajudar você a usar o aplicativo de forma simples, e
 
 ## 7. Backup e Restauração
 
-*(Dependendo de como está a tela, ela pode estar junto das configurações.)*
+
 
 ![Tela backup](backup.png)
 
@@ -279,5 +279,4 @@ Este manual foi criado para ajudar você a usar o aplicativo de forma simples, e
 
 ---
 
-Fim do manual. 😄  
-Qualquer parte você pode ajustar para ficar ainda mais parecido com a sua interface real (nomes de botões, cores, ícones, etc.).
+
