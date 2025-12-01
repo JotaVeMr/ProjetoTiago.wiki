@@ -34,7 +34,7 @@ Este manual foi criado para ajudar você a usar o aplicativo de forma simples, e
 
 ## 2. Tela de Cadastro de Perfil
 
-![Tela de cadastro de perfil](cadastro_perfil.png)
+<a href="https://drive.google.com/file/d/18D2msxs2245fxrMoXYtssap5sh5cnrZv/view?usp=sharing"> <img src="https://raw.githubusercontent.com/JotaVeMr/ProjetoTiago/main/imagens/Configurar.png" width="300"/> </a>
 
 ### Para que serve?
 
@@ -69,7 +69,7 @@ Este manual foi criado para ajudar você a usar o aplicativo de forma simples, e
 
 ## 3. Tela Inicial (Home) – Calendário e Lista de Medicamentos
 
-![Tela home](home.png)
+<a href="https://drive.google.com/file/d/1k1I-9j2hbzIejq15vYXsUz38CBAVYnDD/view?usp=sharing"> <img src="https://raw.githubusercontent.com/JotaVeMr/ProjetoTiago/main/imagens/HomePage.png" width="300"/> </a>
 
 ### Para que serve?
 
@@ -111,7 +111,7 @@ Este manual foi criado para ajudar você a usar o aplicativo de forma simples, e
 
 ## 4. Tela “Adicionar Medicamento”
 
-![Tela de adicionar medicamento](add_medicamento.png)
+<a href="https://drive.google.com/file/d/1o-sv_M9SmXpb219dkUdKrdCHhlPdiTkd/view?usp=sharing"> <img src="https://raw.githubusercontent.com/JotaVeMr/ProjetoTiago/main/imagens/Tratamento.png" width="300"/> </a>
 
 ### Para que serve?
 
@@ -158,7 +158,7 @@ Este manual foi criado para ajudar você a usar o aplicativo de forma simples, e
 
 ## 5. Tela de Relatórios
 
-![Tela relatórios](relatorios.png)
+<a href="https://drive.google.com/file/d/1b9fUhJeSNWyZSNtpBeMnGR5ewY9sZkZP/view?usp=sharing"> <img src="https://raw.githubusercontent.com/JotaVeMr/ProjetoTiago/main/imagens/Tema.png" width="300"/> </a>
 
 ### Para que serve?
 
@@ -192,7 +192,7 @@ Este manual foi criado para ajudar você a usar o aplicativo de forma simples, e
 
 ## 6. Tela de Configurações
 
-![Tela configurações](configuracoes.png)
+<a href="https://drive.google.com/file/d/1b9fUhJeSNWyZSNtpBeMnGR5ewY9sZkZP/view?usp=sharing"> <img src="https://raw.githubusercontent.com/JotaVeMr/ProjetoTiago/main/imagens/Tema.png" width="300"/> </a>
 
 ### Para que serve?
 
@@ -232,7 +232,7 @@ Este manual foi criado para ajudar você a usar o aplicativo de forma simples, e
 
 
 
-![Tela backup](backup.png)
+<a href="https://drive.google.com/file/d/1JhPHahb1HTXFBDaITr_1FVJM8XSulifj/view?usp=sharing"> <img src="https://raw.githubusercontent.com/JotaVeMr/ProjetoTiago/main/imagens/BackupRestaurar.png" width="300"/> </a>
 
 ### Para que serve?
 
