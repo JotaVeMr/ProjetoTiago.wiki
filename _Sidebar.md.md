@@ -9,5 +9,5 @@
 > *  [[Tecnologias]]
 > *  [[Declaração]] Projeto
 > *  [Manual ](https://github.com/JotaVeMr/ProjetoTiago/wiki/Manual-Aplicativo) Do Aplicativo
-
+> *  [Software](https://github.com/JotaVeMr/ProjetoTiago/wiki/Software-e-Suas-Lincenças) e suas Linceças
 
