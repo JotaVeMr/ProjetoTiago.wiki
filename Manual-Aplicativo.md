@@ -237,7 +237,7 @@ Este manual foi criado para ajudar você a usar o aplicativo de forma simples, e
 - **“Mudei o tema e não voltou para o padrão do sistema depois do backup/reiniciar”**  
   O manual indica que:
   - Para voltar a seguir o sistema, selecione a opção **Seguir sistema** (caso disponível) ou escolha a opção equivalente na tela de configurações.
-  - Se o professor estiver testando especificamente o comportamento após backup/reinício, verifique se a opção “seguir sistema” está marcada (e não tema fixo).
+ 
 
 ---
 
@@ -289,10 +289,7 @@ Este manual foi criado para ajudar você a usar o aplicativo de forma simples, e
 - Mantenha o **perfil correto** selecionado (caso use mais de um).
 - Sempre que tomar ou esquecer um medicamento, atualize o **status** o quanto antes, para que os relatórios fiquem fiéis.
 - Faça **backup periódico** se estiver usando o aplicativo de forma mais séria com muitos dados.
-- Caso o aplicativo apresente comportamento estranho (como travar ou ficar em tela preta):
-  - Feche e abra o app novamente.
-  - Verifique se há atualizações pendentes.
-  - Se o problema persistir, considere limpar dados ou reinstalar (lembrando de fazer backup antes).
+
 
 ---
 
