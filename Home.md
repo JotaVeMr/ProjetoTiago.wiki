@@ -16,9 +16,9 @@ Uma análise detalhada dos Requisitos [[Funcionais]] (RFs) com seu respectivo **
 
 * Especificamos também nossa [[Tecnologias]], como versões da linguagem, compatibilidade armazenamento e a [[Declaração]] da comunidade sobre o projeto.
 
-* Caso tambem o usuário queira acessar o nosso [Manual](https://github.com/JotaVeMr/ProjetoTiago/wiki/Manual-Aplicativo) do aplicativo, onde nele esta todo o passo a passo de como usa o app.
+* Caso o usuário deseje consultar o nosso [Manual](https://github.com/JotaVeMr/ProjetoTiago/wiki/Manual-Aplicativo) do aplicativo, nele encontrará todo o passo a passo de como utilizar o PharmSync de forma simples e rápida.
 
-* E tambem o nosso caso queira acessar todos os software que utilizamos e sua licença, pode acessar clicando aqui [Software](https://github.com/JotaVeMr/ProjetoTiago/wiki/Software-e-Suas-Lincen%C3%A7as)
+* Além disso, disponibilizamos também uma seção dedicada a **todos os softwares, ferramentas e dependências utilizadas no projeto**, juntamente com suas respectivas licenças.Para acessar essa lista completa, clique em [Software](https://github.com/JotaVeMr/ProjetoTiago/wiki/Software-e-Suas-Lincen%C3%A7as) e suas licenças
 
 
 
